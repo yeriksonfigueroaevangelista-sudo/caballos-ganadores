@@ -25,7 +25,7 @@ caballos-ganadores/
 ├── BITACORA.md                                # Registro vivo del proyecto
 ├── README.md                                  # Este resumen
 ├── .gitignore
-├── requirements.txt                           # Próximo paso (Paso 1)
+├── requirements.txt                           # Dependencias verificadas (Anaconda Python 3.13.9)
 ├── src/                                       # Módulos Python (Pasos 2–8)
 ├── reports/                                   # Gráficos EDA, métricas y predicciones
 └── models/                                    # Mejor modelo serializado

@@ -20,7 +20,7 @@ Documento vivo para mantener **continuidad total** del proyecto: qué se ha fabr
   - De regresión: `MAE`, `RMSE`, `R²`.
   - De negocio/decisión por carrera: **Top-1 Accuracy (ganador acertado)**, **Top-3 Accuracy (podio)**, **MRR** y **correlación de Spearman** promedio por carrera.
 - **Repositorio GitHub:** `https://github.com/yeriksonfigueroaevangelista-sudo/caballos-ganadores.git` (rama `main`).
-- **Entorno Python:** `C:\Users\UserGPC\anaconda3\python.exe` (`pandas 2.3.3`, `scikit-learn 1.7.2`, `numpy`, `matplotlib`, `scipy`, `joblib`).
+- **Entorno Python:** `C:\Users\UserGPC\anaconda3\python.exe` — **Python `3.13.9`** (`pandas 2.3.3`, `numpy 2.3.5`, `scikit-learn 1.7.2`, `matplotlib 3.10.6`, `scipy 1.16.3`, `joblib 1.5.2`, `seaborn 0.13.2`, `statsmodels 0.14.5`). No están instalados `xgboost`, `lightgbm` ni `catboost` (no se necesitan por ahora; `scikit-learn` trae `HistGradientBoostingRegressor`, `Ridge`, `RandomForestRegressor`, etc.).
 
 ---
 
@@ -73,16 +73,17 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
 | :--- | :---: | :---: | :--- |
 | `.gitignore` | 0 | Creado | Evita subir caché de Python (`__pycache__`, `*.pyc`), entornos virtuales (`.venv/`), archivos temporales y credenciales. Los 6 CSV originales sí se versionan (~334 KB total) para reproducibilidad. |
 | `README.md` | 0 | Creado | Portada del repositorio en GitHub: objetivo, tabla de CSVs, estructura objetivo, entorno de Python y enlace a esta bitácora. |
-| `BITACORA.md` | 0 | Creado | Este registro vivo de continuidad: arquitectura, hallazgos, inventario de cada archivo creado, historial de avances, métricas y próximo paso. |
+| `BITACORA.md` | 0 | Creado / Vivo | Este registro vivo de continuidad: arquitectura, hallazgos, inventario de cada archivo creado, historial de avances, métricas y próximo paso. |
+| `requirements.txt` | 1 | Creado | Fija las versiones exactas verificadas en Anaconda (`Python 3.13.9`) para que cualquiera pueda reproducir el proyecto con `pip install -r requirements.txt`. |
 
-*(Aquí iremos agregando `requirements.txt`, `src/*.py`, gráficos de `reports/`, modelos en `models/` y `reports/upcoming_prediction.csv` a medida que los fabriquemos).*
+*(Aquí iremos agregando `src/*.py`, gráficos de `reports/`, modelos en `models/` y `reports/upcoming_prediction.csv` a medida que los fabriquemos).*
 
 ---
 
 ## 4. Hoja de ruta y estado de los pasos
 
-- [x] **Paso 0 — Git, GitHub y Bitácora** *(en cierre: init + commit + push inicial)*
-- [ ] **Paso 1 — Verificar entorno Python y `requirements.txt`**
+- [x] **Paso 0 — Git, GitHub y Bitácora** *(completado y subido a GitHub: commit `ab43acf` en `origin/main`)*
+- [x] **Paso 1 — Verificar entorno Python y `requirements.txt`** *(Python 3.13.9 en Anaconda verificado)*
 - [ ] **Paso 2 — `src/config.py` y `src/data_loader.py` (carga e integridad)**
 - [ ] **Paso 3 — `src/eda.py` (gráficos exploratorios en `reports/`)**
 - [ ] **Paso 4 — `src/metrics.py` (split temporal estricto + métricas de ranking)**
@@ -104,9 +105,16 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
   - Inicialización de repo Git aislado en rama `main` dentro de `archive (1)` y configuración local de autor y remoto `origin`.
 - **Pendiente inmediato al cerrar este paso:** Pasar al **Paso 1** (`requirements.txt` y verificación reproducible de paquetes en Anaconda).
 
+### 2026-12-27 — Paso 1 (Entorno Python y `requirements.txt`)
+- **Hecho:**
+  - Verificadas versiones exactas en `C:\Users\UserGPC\anaconda3\python.exe` (`Python 3.13.9`): `pandas 2.3.3`, `numpy 2.3.5`, `scikit-learn 1.7.2`, `matplotlib 3.10.6`, `scipy 1.16.3`, `joblib 1.5.2`, `seaborn 0.13.2`, `statsmodels 0.14.5`.
+  - Confirmado que `xgboost`, `lightgbm` y `catboost` no están instalados (evitamos descargas innecesarias en esta etapa).
+  - Creado `requirements.txt` con versiones exactas.
+  - Nota de comando estándar: usar `& "C:\Users\UserGPC\anaconda3\python.exe"` (porque el `python` del PATH apunta a un venv distinto sin librerías de ML).
+
 ---
 
 ## 6. Dónde quedamos / Próximo paso
 
-- **Estado actual:** Estructura documental y control de versiones inicializados.
-- **Próximo paso (Paso 1):** Confirmar versiones exactas de las librerías en `C:\Users\UserGPC\anaconda3\python.exe`, generar `requirements.txt` con las dependencias mínimas del proyecto y dejar listo el comando estándar de ejecución.
+- **Estado actual:** Git/GitHub conectado (`origin/main`) y entorno Python documentado en `requirements.txt`.
+- **Próximo paso (Paso 2):** Crear `src/__init__.py`, `src/config.py` (rutas, constantes, semilla y exclusión explícita de columnas con *leakage*/no disponibles) y `src/data_loader.py` (carga y unión validada de los 6 CSV).
