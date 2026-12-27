@@ -1,0 +1,701 @@
+race_id,date,track,distance_m,surface,weather,track_condition,num_runners
+R0001,2023-01-07,Golden Gate Fields,1400,Synthetic,Cloudy,Soft,9
+R0002,2023-01-08,Maple Downs,2400,Dirt,Sunny,Good,10
+R0003,2023-01-10,Golden Gate Fields,1400,Dirt,Sunny,Good,10
+R0004,2023-01-11,Blue Meadow,2000,Dirt,Cloudy,Soft,10
+R0005,2023-01-13,Blue Meadow,2400,Dirt,Rainy,Heavy,9
+R0006,2023-01-15,Blue Meadow,2400,Turf,Rainy,Soft,10
+R0007,2023-01-16,Golden Gate Fields,1600,Dirt,Cloudy,Good,12
+R0008,2023-01-18,Golden Gate Fields,1600,Turf,Cloudy,Soft,11
+R0009,2023-01-19,Dusty Creek,1200,Synthetic,Cloudy,Good,12
+R0010,2023-01-21,Blue Meadow,2400,Dirt,Cloudy,Soft,8
+R0011,2023-01-23,Blue Meadow,1600,Dirt,Cloudy,Soft,9
+R0012,2023-01-24,Blue Meadow,1400,Turf,Cloudy,Good,12
+R0013,2023-01-26,Golden Gate Fields,2400,Synthetic,Rainy,Heavy,11
+R0014,2023-01-27,Silverstone Park,2400,Dirt,Rainy,Heavy,10
+R0015,2023-01-29,Dusty Creek,1400,Turf,Sunny,Firm,11
+R0016,2023-01-31,Maple Downs,1400,Dirt,Rainy,Soft,10
+R0017,2023-02-01,Blue Meadow,2400,Turf,Cloudy,Soft,8
+R0018,2023-02-03,Golden Gate Fields,2400,Turf,Cloudy,Soft,10
+R0019,2023-02-04,Silverstone Park,1200,Turf,Rainy,Soft,8
+R0020,2023-02-06,Blue Meadow,1400,Turf,Cloudy,Good,9
+R0021,2023-02-08,Golden Gate Fields,2000,Turf,Sunny,Good,10
+R0022,2023-02-09,Silverstone Park,1600,Dirt,Cloudy,Soft,8
+R0023,2023-02-11,Maple Downs,1600,Turf,Cloudy,Good,10
+R0024,2023-02-12,Maple Downs,1600,Dirt,Cloudy,Good,12
+R0025,2023-02-14,Golden Gate Fields,2400,Dirt,Cloudy,Soft,8
+R0026,2023-02-16,Maple Downs,1000,Dirt,Sunny,Good,12
+R0027,2023-02-17,Dusty Creek,2000,Turf,Cloudy,Soft,11
+R0028,2023-02-19,Golden Gate Fields,2400,Synthetic,Sunny,Good,10
+R0029,2023-02-20,Silverstone Park,1200,Turf,Cloudy,Good,10
+R0030,2023-02-22,Silverstone Park,1000,Dirt,Sunny,Firm,8
+R0031,2023-02-24,Silverstone Park,1600,Turf,Cloudy,Good,9
+R0032,2023-02-25,Silverstone Park,2000,Dirt,Cloudy,Good,12
+R0033,2023-02-27,Maple Downs,1400,Dirt,Sunny,Firm,11
+R0034,2023-02-28,Dusty Creek,2000,Turf,Sunny,Good,9
+R0035,2023-03-02,Maple Downs,2400,Turf,Rainy,Heavy,11
+R0036,2023-03-04,Golden Gate Fields,1200,Turf,Cloudy,Soft,10
+R0037,2023-03-05,Silverstone Park,1600,Turf,Sunny,Good,9
+R0038,2023-03-07,Silverstone Park,2000,Turf,Cloudy,Soft,8
+R0039,2023-03-08,Silverstone Park,1200,Turf,Rainy,Soft,9
+R0040,2023-03-10,Maple Downs,2400,Turf,Cloudy,Good,11
+R0041,2023-03-12,Dusty Creek,1600,Synthetic,Sunny,Firm,8
+R0042,2023-03-13,Dusty Creek,1000,Synthetic,Sunny,Firm,10
+R0043,2023-03-15,Dusty Creek,2000,Turf,Cloudy,Soft,8
+R0044,2023-03-16,Blue Meadow,1400,Turf,Cloudy,Soft,10
+R0045,2023-03-18,Golden Gate Fields,1200,Turf,Sunny,Good,10
+R0046,2023-03-20,Dusty Creek,1600,Dirt,Cloudy,Good,10
+R0047,2023-03-21,Dusty Creek,2000,Turf,Cloudy,Good,11
+R0048,2023-03-23,Silverstone Park,2400,Dirt,Sunny,Firm,12
+R0049,2023-03-24,Golden Gate Fields,2400,Turf,Cloudy,Soft,8
+R0050,2023-03-26,Dusty Creek,1000,Turf,Cloudy,Soft,12
+R0051,2023-03-28,Golden Gate Fields,1000,Turf,Cloudy,Soft,9
+R0052,2023-03-29,Blue Meadow,1400,Turf,Rainy,Heavy,10
+R0053,2023-03-31,Blue Meadow,1000,Turf,Cloudy,Good,12
+R0054,2023-04-01,Silverstone Park,1600,Dirt,Cloudy,Soft,10
+R0055,2023-04-03,Maple Downs,1200,Turf,Sunny,Firm,10
+R0056,2023-04-05,Golden Gate Fields,1600,Dirt,Sunny,Firm,11
+R0057,2023-04-06,Silverstone Park,1000,Turf,Rainy,Heavy,12
+R0058,2023-04-08,Dusty Creek,1000,Turf,Rainy,Heavy,11
+R0059,2023-04-09,Maple Downs,2400,Dirt,Rainy,Heavy,12
+R0060,2023-04-11,Blue Meadow,2000,Synthetic,Cloudy,Soft,12
+R0061,2023-04-13,Blue Meadow,2400,Dirt,Rainy,Heavy,11
+R0062,2023-04-14,Blue Meadow,1200,Turf,Sunny,Firm,10
+R0063,2023-04-16,Silverstone Park,2400,Synthetic,Sunny,Firm,8
+R0064,2023-04-17,Dusty Creek,1200,Synthetic,Rainy,Heavy,10
+R0065,2023-04-19,Dusty Creek,1200,Turf,Rainy,Soft,11
+R0066,2023-04-21,Silverstone Park,1000,Dirt,Sunny,Firm,9
+R0067,2023-04-22,Dusty Creek,1600,Turf,Rainy,Heavy,12
+R0068,2023-04-24,Silverstone Park,1000,Dirt,Cloudy,Soft,11
+R0069,2023-04-25,Golden Gate Fields,1200,Turf,Rainy,Soft,9
+R0070,2023-04-27,Golden Gate Fields,1000,Dirt,Rainy,Soft,9
+R0071,2023-04-29,Dusty Creek,1400,Dirt,Sunny,Firm,8
+R0072,2023-04-30,Blue Meadow,1000,Turf,Sunny,Good,11
+R0073,2023-05-02,Silverstone Park,1600,Synthetic,Cloudy,Soft,12
+R0074,2023-05-03,Silverstone Park,1400,Dirt,Sunny,Firm,12
+R0075,2023-05-05,Silverstone Park,1400,Turf,Sunny,Good,12
+R0076,2023-05-07,Maple Downs,1000,Dirt,Cloudy,Soft,12
+R0077,2023-05-08,Golden Gate Fields,1000,Turf,Sunny,Firm,8
+R0078,2023-05-10,Blue Meadow,2400,Turf,Sunny,Good,9
+R0079,2023-05-11,Blue Meadow,1400,Turf,Cloudy,Soft,10
+R0080,2023-05-13,Golden Gate Fields,1400,Turf,Sunny,Firm,10
+R0081,2023-05-15,Silverstone Park,1400,Turf,Rainy,Heavy,10
+R0082,2023-05-16,Dusty Creek,2000,Turf,Rainy,Heavy,10
+R0083,2023-05-18,Dusty Creek,1400,Dirt,Rainy,Soft,10
+R0084,2023-05-19,Maple Downs,1400,Turf,Sunny,Good,9
+R0085,2023-05-21,Maple Downs,2400,Turf,Sunny,Good,8
+R0086,2023-05-23,Blue Meadow,1200,Turf,Sunny,Good,10
+R0087,2023-05-24,Maple Downs,2400,Turf,Sunny,Firm,9
+R0088,2023-05-26,Dusty Creek,2000,Dirt,Sunny,Good,8
+R0089,2023-05-27,Silverstone Park,1400,Dirt,Cloudy,Good,9
+R0090,2023-05-29,Blue Meadow,1400,Dirt,Cloudy,Good,12
+R0091,2023-05-31,Maple Downs,2400,Turf,Sunny,Firm,12
+R0092,2023-06-01,Blue Meadow,2400,Synthetic,Cloudy,Good,12
+R0093,2023-06-03,Blue Meadow,1400,Turf,Sunny,Firm,12
+R0094,2023-06-04,Golden Gate Fields,1200,Turf,Sunny,Firm,9
+R0095,2023-06-06,Silverstone Park,1200,Dirt,Sunny,Good,10
+R0096,2023-06-08,Dusty Creek,1200,Turf,Sunny,Firm,8
+R0097,2023-06-09,Blue Meadow,1400,Dirt,Sunny,Good,12
+R0098,2023-06-11,Golden Gate Fields,1200,Turf,Rainy,Heavy,10
+R0099,2023-06-12,Dusty Creek,1600,Turf,Sunny,Firm,10
+R0100,2023-06-14,Maple Downs,2400,Turf,Sunny,Firm,12
+R0101,2023-06-16,Silverstone Park,1000,Synthetic,Sunny,Good,9
+R0102,2023-06-17,Maple Downs,1200,Dirt,Sunny,Good,9
+R0103,2023-06-19,Silverstone Park,1200,Turf,Rainy,Heavy,8
+R0104,2023-06-20,Maple Downs,2000,Synthetic,Sunny,Good,8
+R0105,2023-06-22,Blue Meadow,1400,Dirt,Sunny,Firm,12
+R0106,2023-06-24,Maple Downs,2000,Dirt,Cloudy,Soft,10
+R0107,2023-06-25,Silverstone Park,1600,Dirt,Rainy,Soft,12
+R0108,2023-06-27,Golden Gate Fields,1200,Turf,Sunny,Firm,12
+R0109,2023-06-28,Dusty Creek,2000,Dirt,Sunny,Firm,10
+R0110,2023-06-30,Maple Downs,2400,Turf,Rainy,Soft,10
+R0111,2023-07-02,Dusty Creek,1400,Dirt,Rainy,Heavy,10
+R0112,2023-07-03,Maple Downs,1000,Dirt,Sunny,Firm,8
+R0113,2023-07-05,Silverstone Park,1400,Turf,Rainy,Heavy,8
+R0114,2023-07-06,Dusty Creek,1400,Dirt,Rainy,Heavy,8
+R0115,2023-07-08,Golden Gate Fields,1200,Turf,Sunny,Good,10
+R0116,2023-07-10,Silverstone Park,1400,Turf,Sunny,Firm,10
+R0117,2023-07-11,Dusty Creek,1000,Turf,Cloudy,Soft,10
+R0118,2023-07-13,Blue Meadow,1600,Dirt,Sunny,Firm,12
+R0119,2023-07-14,Dusty Creek,1600,Turf,Sunny,Good,8
+R0120,2023-07-16,Dusty Creek,1400,Turf,Sunny,Firm,11
+R0121,2023-07-18,Maple Downs,1000,Dirt,Sunny,Firm,9
+R0122,2023-07-19,Blue Meadow,1400,Turf,Rainy,Heavy,8
+R0123,2023-07-21,Maple Downs,2400,Dirt,Rainy,Heavy,9
+R0124,2023-07-22,Golden Gate Fields,2000,Turf,Rainy,Heavy,11
+R0125,2023-07-24,Silverstone Park,2400,Turf,Sunny,Firm,8
+R0126,2023-07-26,Blue Meadow,2000,Turf,Rainy,Soft,9
+R0127,2023-07-27,Blue Meadow,2000,Synthetic,Sunny,Firm,8
+R0128,2023-07-29,Dusty Creek,1600,Dirt,Cloudy,Good,9
+R0129,2023-07-30,Maple Downs,2000,Dirt,Rainy,Soft,11
+R0130,2023-08-01,Blue Meadow,1600,Turf,Sunny,Good,12
+R0131,2023-08-03,Silverstone Park,1000,Turf,Rainy,Soft,10
+R0132,2023-08-04,Blue Meadow,2000,Dirt,Cloudy,Soft,10
+R0133,2023-08-06,Dusty Creek,2400,Turf,Rainy,Heavy,9
+R0134,2023-08-07,Blue Meadow,2000,Dirt,Cloudy,Good,9
+R0135,2023-08-09,Golden Gate Fields,1000,Dirt,Sunny,Firm,8
+R0136,2023-08-11,Dusty Creek,1600,Turf,Cloudy,Good,8
+R0137,2023-08-12,Dusty Creek,1600,Turf,Cloudy,Soft,12
+R0138,2023-08-14,Golden Gate Fields,1200,Synthetic,Sunny,Firm,10
+R0139,2023-08-15,Blue Meadow,1200,Turf,Sunny,Firm,12
+R0140,2023-08-17,Blue Meadow,1600,Turf,Rainy,Heavy,9
+R0141,2023-08-19,Blue Meadow,2000,Turf,Rainy,Soft,11
+R0142,2023-08-20,Silverstone Park,2000,Synthetic,Cloudy,Good,9
+R0143,2023-08-22,Golden Gate Fields,1600,Dirt,Cloudy,Good,10
+R0144,2023-08-23,Maple Downs,1400,Dirt,Sunny,Firm,10
+R0145,2023-08-25,Golden Gate Fields,1400,Dirt,Sunny,Firm,10
+R0146,2023-08-27,Dusty Creek,2400,Turf,Sunny,Good,12
+R0147,2023-08-28,Golden Gate Fields,1400,Turf,Cloudy,Soft,10
+R0148,2023-08-30,Blue Meadow,1600,Dirt,Rainy,Soft,9
+R0149,2023-08-31,Dusty Creek,1600,Turf,Cloudy,Good,12
+R0150,2023-09-02,Maple Downs,1400,Dirt,Rainy,Heavy,10
+R0151,2023-09-04,Golden Gate Fields,1200,Turf,Sunny,Firm,11
+R0152,2023-09-05,Maple Downs,1600,Turf,Sunny,Firm,8
+R0153,2023-09-07,Blue Meadow,1600,Dirt,Sunny,Firm,8
+R0154,2023-09-08,Silverstone Park,2400,Turf,Cloudy,Good,12
+R0155,2023-09-10,Maple Downs,2400,Turf,Sunny,Good,11
+R0156,2023-09-12,Maple Downs,1200,Dirt,Cloudy,Good,12
+R0157,2023-09-13,Dusty Creek,2000,Dirt,Sunny,Good,9
+R0158,2023-09-15,Dusty Creek,1200,Turf,Cloudy,Soft,10
+R0159,2023-09-16,Silverstone Park,1000,Turf,Cloudy,Soft,12
+R0160,2023-09-18,Blue Meadow,1600,Turf,Sunny,Firm,11
+R0161,2023-09-20,Golden Gate Fields,1200,Turf,Cloudy,Soft,10
+R0162,2023-09-21,Silverstone Park,2400,Turf,Sunny,Good,10
+R0163,2023-09-23,Maple Downs,2000,Dirt,Sunny,Firm,8
+R0164,2023-09-24,Dusty Creek,2400,Dirt,Sunny,Firm,8
+R0165,2023-09-26,Maple Downs,1200,Dirt,Sunny,Good,12
+R0166,2023-09-28,Silverstone Park,1400,Synthetic,Sunny,Good,10
+R0167,2023-09-29,Dusty Creek,1600,Dirt,Rainy,Heavy,12
+R0168,2023-10-01,Golden Gate Fields,2000,Dirt,Rainy,Heavy,11
+R0169,2023-10-02,Golden Gate Fields,1400,Dirt,Rainy,Soft,10
+R0170,2023-10-04,Maple Downs,1200,Turf,Rainy,Heavy,9
+R0171,2023-10-06,Maple Downs,1400,Turf,Sunny,Firm,9
+R0172,2023-10-07,Golden Gate Fields,1400,Turf,Sunny,Good,11
+R0173,2023-10-09,Silverstone Park,1200,Dirt,Rainy,Soft,8
+R0174,2023-10-10,Silverstone Park,1200,Dirt,Sunny,Good,9
+R0175,2023-10-12,Dusty Creek,1000,Turf,Rainy,Heavy,9
+R0176,2023-10-14,Dusty Creek,2000,Synthetic,Cloudy,Soft,11
+R0177,2023-10-15,Golden Gate Fields,1000,Dirt,Sunny,Good,10
+R0178,2023-10-17,Dusty Creek,1200,Dirt,Sunny,Firm,8
+R0179,2023-10-18,Maple Downs,1400,Synthetic,Sunny,Good,10
+R0180,2023-10-20,Dusty Creek,1600,Turf,Sunny,Good,11
+R0181,2023-10-22,Golden Gate Fields,1200,Turf,Sunny,Good,11
+R0182,2023-10-23,Dusty Creek,1000,Dirt,Cloudy,Soft,8
+R0183,2023-10-25,Golden Gate Fields,1400,Dirt,Sunny,Good,8
+R0184,2023-10-26,Blue Meadow,1400,Synthetic,Sunny,Firm,9
+R0185,2023-10-28,Dusty Creek,1400,Synthetic,Sunny,Firm,8
+R0186,2023-10-30,Blue Meadow,1000,Synthetic,Rainy,Heavy,10
+R0187,2023-10-31,Golden Gate Fields,1200,Turf,Cloudy,Good,12
+R0188,2023-11-02,Maple Downs,1200,Turf,Rainy,Soft,11
+R0189,2023-11-03,Dusty Creek,1000,Synthetic,Cloudy,Good,8
+R0190,2023-11-05,Blue Meadow,2000,Synthetic,Sunny,Good,9
+R0191,2023-11-07,Dusty Creek,1000,Turf,Cloudy,Good,8
+R0192,2023-11-08,Maple Downs,1200,Synthetic,Cloudy,Soft,9
+R0193,2023-11-10,Dusty Creek,2400,Turf,Sunny,Firm,11
+R0194,2023-11-11,Golden Gate Fields,2000,Dirt,Sunny,Firm,12
+R0195,2023-11-13,Maple Downs,1600,Synthetic,Sunny,Good,10
+R0196,2023-11-15,Maple Downs,1600,Turf,Sunny,Good,12
+R0197,2023-11-16,Dusty Creek,2400,Dirt,Sunny,Firm,8
+R0198,2023-11-18,Dusty Creek,2400,Dirt,Sunny,Good,9
+R0199,2023-11-19,Silverstone Park,1000,Synthetic,Sunny,Good,12
+R0200,2023-11-21,Maple Downs,1600,Turf,Rainy,Heavy,8
+R0201,2023-11-23,Dusty Creek,2400,Dirt,Cloudy,Good,12
+R0202,2023-11-24,Silverstone Park,1600,Dirt,Sunny,Firm,12
+R0203,2023-11-26,Maple Downs,1000,Turf,Rainy,Soft,8
+R0204,2023-11-27,Golden Gate Fields,2000,Turf,Cloudy,Good,12
+R0205,2023-11-29,Silverstone Park,2000,Dirt,Rainy,Soft,10
+R0206,2023-12-01,Golden Gate Fields,2000,Turf,Cloudy,Soft,8
+R0207,2023-12-02,Dusty Creek,1200,Turf,Cloudy,Soft,9
+R0208,2023-12-04,Dusty Creek,1400,Dirt,Cloudy,Soft,8
+R0209,2023-12-05,Dusty Creek,1600,Synthetic,Cloudy,Soft,9
+R0210,2023-12-07,Silverstone Park,1600,Dirt,Cloudy,Good,12
+R0211,2023-12-09,Blue Meadow,1600,Synthetic,Rainy,Heavy,8
+R0212,2023-12-10,Silverstone Park,1600,Turf,Sunny,Firm,9
+R0213,2023-12-12,Golden Gate Fields,1000,Dirt,Rainy,Heavy,9
+R0214,2023-12-13,Maple Downs,1000,Turf,Sunny,Firm,9
+R0215,2023-12-15,Silverstone Park,1400,Turf,Sunny,Firm,10
+R0216,2023-12-17,Golden Gate Fields,2000,Synthetic,Rainy,Soft,10
+R0217,2023-12-18,Dusty Creek,1000,Dirt,Rainy,Heavy,9
+R0218,2023-12-20,Blue Meadow,1000,Turf,Sunny,Firm,10
+R0219,2023-12-21,Dusty Creek,2000,Turf,Sunny,Good,9
+R0220,2023-12-23,Silverstone Park,1600,Dirt,Sunny,Firm,12
+R0221,2023-12-25,Golden Gate Fields,2000,Turf,Sunny,Firm,12
+R0222,2023-12-26,Maple Downs,1400,Dirt,Rainy,Soft,11
+R0223,2023-12-28,Silverstone Park,1600,Turf,Cloudy,Good,11
+R0224,2023-12-29,Maple Downs,1600,Dirt,Rainy,Heavy,11
+R0225,2023-12-31,Golden Gate Fields,2000,Turf,Sunny,Good,12
+R0226,2024-01-02,Silverstone Park,1600,Turf,Rainy,Soft,9
+R0227,2024-01-03,Golden Gate Fields,2400,Turf,Sunny,Firm,12
+R0228,2024-01-05,Blue Meadow,1200,Turf,Cloudy,Soft,8
+R0229,2024-01-06,Silverstone Park,1600,Dirt,Sunny,Good,8
+R0230,2024-01-08,Dusty Creek,1200,Turf,Rainy,Heavy,9
+R0231,2024-01-10,Dusty Creek,1000,Turf,Rainy,Heavy,10
+R0232,2024-01-11,Silverstone Park,1400,Turf,Cloudy,Soft,12
+R0233,2024-01-13,Blue Meadow,1600,Turf,Sunny,Good,10
+R0234,2024-01-14,Blue Meadow,1000,Turf,Sunny,Good,11
+R0235,2024-01-16,Silverstone Park,2000,Dirt,Cloudy,Soft,8
+R0236,2024-01-18,Dusty Creek,2000,Turf,Sunny,Firm,8
+R0237,2024-01-19,Dusty Creek,2000,Synthetic,Sunny,Good,10
+R0238,2024-01-21,Maple Downs,2400,Dirt,Sunny,Firm,12
+R0239,2024-01-22,Blue Meadow,1000,Dirt,Sunny,Firm,12
+R0240,2024-01-24,Silverstone Park,2000,Turf,Sunny,Good,10
+R0241,2024-01-26,Golden Gate Fields,1400,Dirt,Cloudy,Soft,8
+R0242,2024-01-27,Silverstone Park,1400,Turf,Sunny,Firm,10
+R0243,2024-01-29,Silverstone Park,2000,Synthetic,Rainy,Heavy,8
+R0244,2024-01-30,Golden Gate Fields,1000,Synthetic,Sunny,Good,12
+R0245,2024-02-01,Maple Downs,1400,Turf,Sunny,Firm,8
+R0246,2024-02-03,Golden Gate Fields,2000,Dirt,Cloudy,Soft,10
+R0247,2024-02-04,Silverstone Park,1200,Turf,Rainy,Heavy,10
+R0248,2024-02-06,Blue Meadow,1000,Dirt,Sunny,Good,9
+R0249,2024-02-07,Dusty Creek,1400,Synthetic,Sunny,Good,11
+R0250,2024-02-09,Blue Meadow,2000,Dirt,Cloudy,Good,11
+R0251,2024-02-11,Blue Meadow,1200,Dirt,Cloudy,Soft,10
+R0252,2024-02-12,Maple Downs,1200,Dirt,Sunny,Good,10
+R0253,2024-02-14,Dusty Creek,1200,Synthetic,Sunny,Firm,10
+R0254,2024-02-15,Silverstone Park,1600,Turf,Cloudy,Soft,11
+R0255,2024-02-17,Golden Gate Fields,1400,Turf,Sunny,Firm,11
+R0256,2024-02-19,Dusty Creek,1400,Dirt,Cloudy,Good,10
+R0257,2024-02-20,Golden Gate Fields,2400,Synthetic,Sunny,Good,9
+R0258,2024-02-22,Golden Gate Fields,1000,Dirt,Sunny,Good,12
+R0259,2024-02-23,Dusty Creek,1400,Turf,Cloudy,Soft,12
+R0260,2024-02-25,Dusty Creek,1000,Turf,Sunny,Firm,12
+R0261,2024-02-27,Dusty Creek,2400,Dirt,Rainy,Soft,9
+R0262,2024-02-28,Golden Gate Fields,2400,Dirt,Sunny,Good,10
+R0263,2024-03-01,Dusty Creek,1000,Turf,Sunny,Good,8
+R0264,2024-03-02,Maple Downs,1000,Turf,Rainy,Soft,8
+R0265,2024-03-04,Golden Gate Fields,2400,Dirt,Sunny,Good,11
+R0266,2024-03-06,Blue Meadow,1200,Turf,Rainy,Soft,9
+R0267,2024-03-07,Dusty Creek,2000,Dirt,Sunny,Good,12
+R0268,2024-03-09,Maple Downs,2000,Turf,Sunny,Firm,12
+R0269,2024-03-10,Blue Meadow,1200,Synthetic,Sunny,Firm,10
+R0270,2024-03-12,Dusty Creek,2000,Dirt,Sunny,Firm,9
+R0271,2024-03-14,Maple Downs,1000,Turf,Sunny,Firm,8
+R0272,2024-03-15,Blue Meadow,2000,Dirt,Sunny,Good,8
+R0273,2024-03-17,Dusty Creek,2400,Synthetic,Cloudy,Soft,8
+R0274,2024-03-18,Dusty Creek,1200,Dirt,Cloudy,Soft,11
+R0275,2024-03-20,Golden Gate Fields,1600,Dirt,Cloudy,Good,11
+R0276,2024-03-22,Dusty Creek,2000,Synthetic,Rainy,Heavy,9
+R0277,2024-03-23,Blue Meadow,1600,Dirt,Sunny,Firm,8
+R0278,2024-03-25,Blue Meadow,1400,Dirt,Cloudy,Soft,12
+R0279,2024-03-26,Silverstone Park,1200,Dirt,Rainy,Soft,9
+R0280,2024-03-28,Maple Downs,2400,Synthetic,Cloudy,Soft,11
+R0281,2024-03-30,Dusty Creek,1400,Turf,Cloudy,Soft,9
+R0282,2024-03-31,Silverstone Park,2400,Turf,Sunny,Firm,9
+R0283,2024-04-02,Blue Meadow,2000,Turf,Cloudy,Soft,12
+R0284,2024-04-03,Dusty Creek,2000,Turf,Rainy,Heavy,8
+R0285,2024-04-05,Blue Meadow,1400,Turf,Cloudy,Good,12
+R0286,2024-04-07,Blue Meadow,1600,Turf,Rainy,Soft,12
+R0287,2024-04-08,Blue Meadow,2000,Turf,Sunny,Firm,12
+R0288,2024-04-10,Silverstone Park,1600,Dirt,Rainy,Soft,12
+R0289,2024-04-11,Silverstone Park,1400,Synthetic,Sunny,Good,9
+R0290,2024-04-13,Blue Meadow,1000,Turf,Sunny,Good,9
+R0291,2024-04-15,Blue Meadow,1400,Dirt,Sunny,Firm,11
+R0292,2024-04-16,Silverstone Park,1600,Turf,Sunny,Firm,9
+R0293,2024-04-18,Maple Downs,1400,Turf,Rainy,Heavy,8
+R0294,2024-04-19,Maple Downs,2000,Turf,Rainy,Heavy,9
+R0295,2024-04-21,Blue Meadow,1200,Turf,Sunny,Good,10
+R0296,2024-04-23,Golden Gate Fields,1200,Turf,Sunny,Firm,10
+R0297,2024-04-24,Silverstone Park,1000,Turf,Sunny,Firm,10
+R0298,2024-04-26,Dusty Creek,1400,Turf,Sunny,Good,11
+R0299,2024-04-27,Dusty Creek,1200,Turf,Sunny,Firm,10
+R0300,2024-04-29,Golden Gate Fields,2400,Turf,Cloudy,Good,11
+R0301,2024-05-01,Golden Gate Fields,2000,Synthetic,Sunny,Good,9
+R0302,2024-05-02,Dusty Creek,1200,Turf,Rainy,Heavy,10
+R0303,2024-05-04,Silverstone Park,2400,Dirt,Sunny,Good,9
+R0304,2024-05-05,Dusty Creek,1600,Turf,Rainy,Heavy,11
+R0305,2024-05-07,Dusty Creek,2400,Dirt,Sunny,Firm,12
+R0306,2024-05-09,Dusty Creek,1000,Turf,Sunny,Good,10
+R0307,2024-05-10,Blue Meadow,2000,Dirt,Sunny,Good,10
+R0308,2024-05-12,Dusty Creek,1000,Turf,Cloudy,Good,9
+R0309,2024-05-13,Dusty Creek,1200,Turf,Sunny,Firm,9
+R0310,2024-05-15,Blue Meadow,1000,Turf,Sunny,Good,11
+R0311,2024-05-17,Silverstone Park,1200,Dirt,Sunny,Firm,9
+R0312,2024-05-18,Dusty Creek,1200,Dirt,Sunny,Good,12
+R0313,2024-05-20,Dusty Creek,1600,Turf,Sunny,Firm,9
+R0314,2024-05-21,Silverstone Park,1600,Turf,Cloudy,Soft,10
+R0315,2024-05-23,Silverstone Park,2000,Dirt,Sunny,Firm,9
+R0316,2024-05-25,Silverstone Park,2000,Dirt,Rainy,Soft,8
+R0317,2024-05-26,Dusty Creek,2000,Turf,Rainy,Soft,12
+R0318,2024-05-28,Maple Downs,1600,Dirt,Cloudy,Good,12
+R0319,2024-05-29,Blue Meadow,2000,Turf,Sunny,Good,11
+R0320,2024-05-31,Maple Downs,2000,Dirt,Cloudy,Soft,10
+R0321,2024-06-02,Golden Gate Fields,1600,Synthetic,Rainy,Soft,12
+R0322,2024-06-03,Dusty Creek,1000,Dirt,Cloudy,Soft,12
+R0323,2024-06-05,Blue Meadow,2400,Turf,Rainy,Heavy,11
+R0324,2024-06-06,Maple Downs,2000,Synthetic,Sunny,Firm,11
+R0325,2024-06-08,Silverstone Park,1400,Turf,Rainy,Heavy,11
+R0326,2024-06-10,Blue Meadow,1200,Synthetic,Sunny,Good,12
+R0327,2024-06-11,Dusty Creek,1600,Dirt,Sunny,Firm,9
+R0328,2024-06-13,Golden Gate Fields,1200,Dirt,Cloudy,Soft,12
+R0329,2024-06-14,Golden Gate Fields,1600,Turf,Cloudy,Soft,9
+R0330,2024-06-16,Golden Gate Fields,1200,Dirt,Sunny,Firm,9
+R0331,2024-06-18,Silverstone Park,1000,Turf,Sunny,Good,9
+R0332,2024-06-19,Blue Meadow,2000,Turf,Sunny,Firm,12
+R0333,2024-06-21,Maple Downs,2000,Synthetic,Rainy,Heavy,11
+R0334,2024-06-22,Golden Gate Fields,1200,Turf,Cloudy,Good,10
+R0335,2024-06-24,Blue Meadow,1400,Turf,Rainy,Soft,12
+R0336,2024-06-26,Silverstone Park,1600,Synthetic,Cloudy,Soft,12
+R0337,2024-06-27,Dusty Creek,1400,Dirt,Sunny,Good,11
+R0338,2024-06-29,Silverstone Park,2400,Dirt,Sunny,Good,11
+R0339,2024-06-30,Silverstone Park,1000,Dirt,Sunny,Good,11
+R0340,2024-07-02,Silverstone Park,1000,Synthetic,Cloudy,Good,9
+R0341,2024-07-04,Silverstone Park,1400,Dirt,Cloudy,Soft,8
+R0342,2024-07-05,Golden Gate Fields,1000,Turf,Sunny,Firm,10
+R0343,2024-07-07,Silverstone Park,1000,Synthetic,Cloudy,Good,11
+R0344,2024-07-08,Silverstone Park,2400,Turf,Sunny,Good,11
+R0345,2024-07-10,Maple Downs,2400,Dirt,Sunny,Firm,12
+R0346,2024-07-12,Blue Meadow,1200,Turf,Sunny,Firm,9
+R0347,2024-07-13,Maple Downs,1400,Turf,Cloudy,Good,11
+R0348,2024-07-15,Maple Downs,1400,Dirt,Rainy,Soft,9
+R0349,2024-07-16,Maple Downs,2400,Turf,Sunny,Good,11
+R0350,2024-07-18,Golden Gate Fields,1000,Dirt,Sunny,Good,11
+R0351,2024-07-20,Maple Downs,2000,Dirt,Cloudy,Soft,10
+R0352,2024-07-21,Golden Gate Fields,1600,Synthetic,Sunny,Good,10
+R0353,2024-07-23,Golden Gate Fields,2400,Turf,Rainy,Soft,12
+R0354,2024-07-24,Golden Gate Fields,1200,Turf,Sunny,Firm,9
+R0355,2024-07-26,Golden Gate Fields,1600,Turf,Sunny,Firm,12
+R0356,2024-07-28,Blue Meadow,1000,Dirt,Cloudy,Soft,12
+R0357,2024-07-29,Blue Meadow,1200,Turf,Sunny,Firm,11
+R0358,2024-07-31,Golden Gate Fields,2000,Turf,Sunny,Good,11
+R0359,2024-08-01,Maple Downs,1400,Turf,Rainy,Heavy,9
+R0360,2024-08-03,Maple Downs,1000,Dirt,Sunny,Firm,10
+R0361,2024-08-05,Golden Gate Fields,1600,Dirt,Cloudy,Soft,11
+R0362,2024-08-06,Blue Meadow,1400,Turf,Sunny,Good,10
+R0363,2024-08-08,Blue Meadow,2000,Turf,Cloudy,Soft,11
+R0364,2024-08-09,Silverstone Park,1600,Dirt,Rainy,Soft,11
+R0365,2024-08-11,Golden Gate Fields,1000,Dirt,Sunny,Firm,10
+R0366,2024-08-13,Dusty Creek,1400,Turf,Rainy,Heavy,11
+R0367,2024-08-14,Blue Meadow,1200,Dirt,Rainy,Heavy,12
+R0368,2024-08-16,Dusty Creek,2400,Dirt,Rainy,Soft,8
+R0369,2024-08-17,Blue Meadow,1200,Turf,Rainy,Heavy,12
+R0370,2024-08-19,Blue Meadow,1000,Turf,Sunny,Good,10
+R0371,2024-08-21,Blue Meadow,2000,Dirt,Cloudy,Good,12
+R0372,2024-08-22,Dusty Creek,1600,Dirt,Sunny,Good,11
+R0373,2024-08-24,Maple Downs,1200,Turf,Sunny,Firm,10
+R0374,2024-08-25,Golden Gate Fields,1200,Turf,Rainy,Soft,10
+R0375,2024-08-27,Dusty Creek,2000,Turf,Sunny,Firm,8
+R0376,2024-08-29,Maple Downs,2400,Synthetic,Sunny,Good,12
+R0377,2024-08-30,Dusty Creek,2000,Dirt,Rainy,Heavy,10
+R0378,2024-09-01,Blue Meadow,1200,Turf,Sunny,Good,9
+R0379,2024-09-02,Golden Gate Fields,1200,Synthetic,Cloudy,Good,11
+R0380,2024-09-04,Silverstone Park,1000,Turf,Cloudy,Good,10
+R0381,2024-09-06,Golden Gate Fields,1400,Turf,Sunny,Firm,12
+R0382,2024-09-07,Maple Downs,1000,Turf,Sunny,Firm,12
+R0383,2024-09-09,Silverstone Park,2000,Turf,Sunny,Good,8
+R0384,2024-09-10,Blue Meadow,1600,Dirt,Sunny,Good,8
+R0385,2024-09-12,Blue Meadow,1400,Synthetic,Sunny,Firm,9
+R0386,2024-09-14,Silverstone Park,2000,Dirt,Cloudy,Soft,10
+R0387,2024-09-15,Dusty Creek,2400,Dirt,Sunny,Firm,9
+R0388,2024-09-17,Golden Gate Fields,1200,Synthetic,Sunny,Good,8
+R0389,2024-09-18,Silverstone Park,1000,Turf,Sunny,Firm,12
+R0390,2024-09-20,Blue Meadow,1600,Synthetic,Cloudy,Soft,8
+R0391,2024-09-22,Golden Gate Fields,1200,Turf,Rainy,Heavy,11
+R0392,2024-09-23,Blue Meadow,1200,Dirt,Cloudy,Good,9
+R0393,2024-09-25,Golden Gate Fields,2000,Turf,Sunny,Firm,10
+R0394,2024-09-26,Silverstone Park,2400,Dirt,Cloudy,Good,10
+R0395,2024-09-28,Maple Downs,2400,Dirt,Rainy,Heavy,10
+R0396,2024-09-30,Silverstone Park,2000,Turf,Cloudy,Good,11
+R0397,2024-10-01,Golden Gate Fields,1000,Turf,Sunny,Firm,11
+R0398,2024-10-03,Dusty Creek,1000,Synthetic,Sunny,Firm,10
+R0399,2024-10-04,Golden Gate Fields,1000,Dirt,Sunny,Good,9
+R0400,2024-10-06,Golden Gate Fields,1200,Dirt,Sunny,Firm,11
+R0401,2024-10-08,Maple Downs,2000,Turf,Cloudy,Good,12
+R0402,2024-10-09,Golden Gate Fields,1600,Turf,Sunny,Good,9
+R0403,2024-10-11,Blue Meadow,1400,Dirt,Sunny,Firm,12
+R0404,2024-10-12,Golden Gate Fields,1400,Synthetic,Rainy,Heavy,11
+R0405,2024-10-14,Dusty Creek,1400,Dirt,Sunny,Firm,8
+R0406,2024-10-16,Silverstone Park,1200,Turf,Cloudy,Good,10
+R0407,2024-10-17,Silverstone Park,2400,Turf,Sunny,Firm,8
+R0408,2024-10-19,Maple Downs,2400,Turf,Cloudy,Good,8
+R0409,2024-10-20,Maple Downs,1600,Turf,Cloudy,Good,12
+R0410,2024-10-22,Golden Gate Fields,1200,Turf,Rainy,Soft,10
+R0411,2024-10-24,Blue Meadow,1400,Turf,Sunny,Good,8
+R0412,2024-10-25,Golden Gate Fields,1000,Turf,Sunny,Firm,12
+R0413,2024-10-27,Golden Gate Fields,2400,Turf,Cloudy,Soft,8
+R0414,2024-10-28,Blue Meadow,1400,Turf,Rainy,Soft,12
+R0415,2024-10-30,Maple Downs,2400,Turf,Sunny,Firm,11
+R0416,2024-11-01,Silverstone Park,1400,Dirt,Sunny,Good,9
+R0417,2024-11-02,Blue Meadow,2000,Synthetic,Cloudy,Good,10
+R0418,2024-11-04,Silverstone Park,1600,Turf,Cloudy,Good,12
+R0419,2024-11-05,Blue Meadow,2400,Synthetic,Sunny,Good,9
+R0420,2024-11-07,Golden Gate Fields,1600,Dirt,Sunny,Firm,9
+R0421,2024-11-09,Maple Downs,1200,Turf,Cloudy,Good,9
+R0422,2024-11-10,Dusty Creek,1000,Turf,Rainy,Soft,9
+R0423,2024-11-12,Maple Downs,2400,Turf,Sunny,Firm,10
+R0424,2024-11-13,Blue Meadow,2400,Turf,Sunny,Firm,9
+R0425,2024-11-15,Blue Meadow,1000,Turf,Rainy,Soft,11
+R0426,2024-11-17,Dusty Creek,1600,Turf,Cloudy,Soft,9
+R0427,2024-11-18,Blue Meadow,1400,Turf,Sunny,Firm,9
+R0428,2024-11-20,Golden Gate Fields,1600,Dirt,Sunny,Firm,8
+R0429,2024-11-21,Silverstone Park,1000,Turf,Sunny,Firm,10
+R0430,2024-11-23,Blue Meadow,2400,Turf,Cloudy,Good,9
+R0431,2024-11-25,Dusty Creek,1600,Turf,Rainy,Soft,12
+R0432,2024-11-26,Blue Meadow,1200,Synthetic,Cloudy,Good,10
+R0433,2024-11-28,Silverstone Park,1200,Turf,Sunny,Firm,9
+R0434,2024-11-29,Maple Downs,2000,Dirt,Rainy,Heavy,11
+R0435,2024-12-01,Blue Meadow,1200,Turf,Cloudy,Good,9
+R0436,2024-12-03,Dusty Creek,2400,Turf,Cloudy,Good,12
+R0437,2024-12-04,Maple Downs,1000,Dirt,Sunny,Firm,8
+R0438,2024-12-06,Dusty Creek,1600,Turf,Sunny,Good,10
+R0439,2024-12-07,Silverstone Park,1000,Dirt,Sunny,Good,9
+R0440,2024-12-09,Maple Downs,1600,Turf,Rainy,Heavy,10
+R0441,2024-12-11,Golden Gate Fields,1200,Dirt,Cloudy,Soft,10
+R0442,2024-12-12,Dusty Creek,1000,Dirt,Cloudy,Soft,10
+R0443,2024-12-14,Dusty Creek,1600,Turf,Sunny,Good,12
+R0444,2024-12-15,Dusty Creek,2400,Synthetic,Rainy,Heavy,11
+R0445,2024-12-17,Dusty Creek,2000,Turf,Sunny,Firm,11
+R0446,2024-12-19,Silverstone Park,1200,Dirt,Sunny,Firm,11
+R0447,2024-12-20,Golden Gate Fields,1200,Turf,Cloudy,Soft,9
+R0448,2024-12-22,Golden Gate Fields,1200,Dirt,Sunny,Firm,12
+R0449,2024-12-23,Maple Downs,1600,Turf,Sunny,Firm,11
+R0450,2024-12-25,Golden Gate Fields,2400,Turf,Sunny,Good,8
+R0451,2024-12-27,Dusty Creek,2400,Turf,Rainy,Soft,10
+R0452,2024-12-28,Blue Meadow,2400,Dirt,Sunny,Good,12
+R0453,2024-12-30,Golden Gate Fields,1200,Dirt,Sunny,Firm,8
+R0454,2024-12-31,Dusty Creek,1400,Turf,Sunny,Good,12
+R0455,2025-01-02,Dusty Creek,1400,Turf,Cloudy,Soft,9
+R0456,2025-01-04,Maple Downs,2000,Synthetic,Rainy,Heavy,12
+R0457,2025-01-05,Blue Meadow,2400,Turf,Cloudy,Good,10
+R0458,2025-01-07,Dusty Creek,1600,Dirt,Cloudy,Soft,9
+R0459,2025-01-08,Silverstone Park,1400,Dirt,Sunny,Firm,10
+R0460,2025-01-10,Silverstone Park,1000,Turf,Cloudy,Good,9
+R0461,2025-01-12,Silverstone Park,2000,Dirt,Cloudy,Soft,12
+R0462,2025-01-13,Blue Meadow,1200,Dirt,Cloudy,Soft,11
+R0463,2025-01-15,Maple Downs,1600,Dirt,Cloudy,Good,8
+R0464,2025-01-16,Blue Meadow,1600,Dirt,Sunny,Firm,11
+R0465,2025-01-18,Maple Downs,2000,Dirt,Sunny,Good,12
+R0466,2025-01-20,Silverstone Park,1000,Dirt,Sunny,Firm,12
+R0467,2025-01-21,Dusty Creek,2000,Dirt,Sunny,Good,8
+R0468,2025-01-23,Golden Gate Fields,2000,Synthetic,Rainy,Heavy,12
+R0469,2025-01-24,Dusty Creek,2000,Turf,Rainy,Heavy,12
+R0470,2025-01-26,Maple Downs,1000,Turf,Sunny,Firm,11
+R0471,2025-01-28,Golden Gate Fields,1200,Dirt,Sunny,Firm,8
+R0472,2025-01-29,Golden Gate Fields,1600,Dirt,Cloudy,Good,12
+R0473,2025-01-31,Maple Downs,1400,Turf,Sunny,Good,10
+R0474,2025-02-01,Dusty Creek,2000,Dirt,Sunny,Firm,9
+R0475,2025-02-03,Dusty Creek,1600,Synthetic,Sunny,Firm,10
+R0476,2025-02-05,Blue Meadow,1200,Synthetic,Sunny,Firm,12
+R0477,2025-02-06,Silverstone Park,1400,Turf,Cloudy,Soft,9
+R0478,2025-02-08,Maple Downs,2000,Turf,Rainy,Soft,12
+R0479,2025-02-09,Maple Downs,1200,Dirt,Cloudy,Soft,11
+R0480,2025-02-11,Maple Downs,1200,Turf,Cloudy,Soft,11
+R0481,2025-02-13,Dusty Creek,2000,Dirt,Rainy,Heavy,10
+R0482,2025-02-14,Maple Downs,1400,Turf,Cloudy,Soft,10
+R0483,2025-02-16,Blue Meadow,1000,Turf,Sunny,Firm,12
+R0484,2025-02-17,Dusty Creek,2000,Dirt,Sunny,Good,12
+R0485,2025-02-19,Maple Downs,2400,Synthetic,Sunny,Firm,11
+R0486,2025-02-21,Blue Meadow,1600,Dirt,Sunny,Firm,12
+R0487,2025-02-22,Dusty Creek,1400,Dirt,Sunny,Firm,12
+R0488,2025-02-24,Silverstone Park,1400,Synthetic,Sunny,Firm,8
+R0489,2025-02-25,Maple Downs,1400,Synthetic,Sunny,Firm,9
+R0490,2025-02-27,Golden Gate Fields,1000,Turf,Sunny,Firm,11
+R0491,2025-03-01,Golden Gate Fields,2400,Turf,Cloudy,Soft,12
+R0492,2025-03-02,Golden Gate Fields,1200,Turf,Sunny,Good,12
+R0493,2025-03-04,Silverstone Park,1200,Turf,Sunny,Good,9
+R0494,2025-03-05,Blue Meadow,2000,Dirt,Sunny,Firm,8
+R0495,2025-03-07,Dusty Creek,1400,Dirt,Sunny,Good,10
+R0496,2025-03-09,Silverstone Park,2000,Turf,Cloudy,Good,10
+R0497,2025-03-10,Blue Meadow,1000,Dirt,Cloudy,Soft,10
+R0498,2025-03-12,Dusty Creek,1600,Dirt,Sunny,Firm,12
+R0499,2025-03-13,Dusty Creek,2400,Synthetic,Sunny,Firm,9
+R0500,2025-03-15,Golden Gate Fields,1600,Turf,Rainy,Soft,9
+R0501,2025-03-17,Maple Downs,1200,Synthetic,Rainy,Soft,9
+R0502,2025-03-18,Dusty Creek,1200,Turf,Cloudy,Good,12
+R0503,2025-03-20,Blue Meadow,1200,Turf,Sunny,Firm,11
+R0504,2025-03-21,Golden Gate Fields,1000,Turf,Cloudy,Soft,9
+R0505,2025-03-23,Maple Downs,1600,Dirt,Sunny,Good,8
+R0506,2025-03-25,Golden Gate Fields,2400,Dirt,Cloudy,Soft,10
+R0507,2025-03-26,Dusty Creek,2400,Synthetic,Sunny,Good,9
+R0508,2025-03-28,Golden Gate Fields,1200,Turf,Sunny,Good,9
+R0509,2025-03-29,Maple Downs,1600,Turf,Sunny,Firm,9
+R0510,2025-03-31,Blue Meadow,2000,Dirt,Rainy,Soft,11
+R0511,2025-04-02,Blue Meadow,1200,Dirt,Sunny,Firm,11
+R0512,2025-04-03,Golden Gate Fields,1600,Dirt,Sunny,Good,11
+R0513,2025-04-05,Golden Gate Fields,1400,Turf,Sunny,Firm,9
+R0514,2025-04-06,Maple Downs,1400,Dirt,Cloudy,Soft,10
+R0515,2025-04-08,Silverstone Park,2000,Dirt,Sunny,Firm,12
+R0516,2025-04-10,Dusty Creek,2000,Dirt,Cloudy,Soft,10
+R0517,2025-04-11,Maple Downs,1600,Turf,Cloudy,Soft,8
+R0518,2025-04-13,Blue Meadow,1200,Dirt,Sunny,Good,8
+R0519,2025-04-14,Maple Downs,1200,Dirt,Cloudy,Soft,11
+R0520,2025-04-16,Silverstone Park,1400,Dirt,Sunny,Good,8
+R0521,2025-04-18,Golden Gate Fields,1600,Turf,Sunny,Good,8
+R0522,2025-04-19,Silverstone Park,1000,Turf,Sunny,Firm,12
+R0523,2025-04-21,Dusty Creek,1000,Turf,Sunny,Firm,8
+R0524,2025-04-22,Blue Meadow,1400,Dirt,Cloudy,Good,11
+R0525,2025-04-24,Dusty Creek,1600,Turf,Sunny,Firm,10
+R0526,2025-04-26,Silverstone Park,1400,Dirt,Cloudy,Soft,10
+R0527,2025-04-27,Silverstone Park,1000,Dirt,Sunny,Good,8
+R0528,2025-04-29,Silverstone Park,1600,Dirt,Rainy,Soft,11
+R0529,2025-04-30,Maple Downs,1400,Turf,Cloudy,Soft,12
+R0530,2025-05-02,Blue Meadow,2000,Dirt,Sunny,Firm,8
+R0531,2025-05-04,Dusty Creek,2400,Turf,Cloudy,Soft,11
+R0532,2025-05-05,Silverstone Park,2400,Turf,Cloudy,Soft,12
+R0533,2025-05-07,Maple Downs,2000,Dirt,Sunny,Firm,9
+R0534,2025-05-08,Dusty Creek,1600,Turf,Sunny,Good,9
+R0535,2025-05-10,Golden Gate Fields,2000,Turf,Sunny,Good,12
+R0536,2025-05-12,Blue Meadow,1000,Synthetic,Sunny,Firm,9
+R0537,2025-05-13,Dusty Creek,2000,Turf,Sunny,Good,12
+R0538,2025-05-15,Silverstone Park,2400,Turf,Cloudy,Good,8
+R0539,2025-05-16,Blue Meadow,2400,Turf,Cloudy,Good,11
+R0540,2025-05-18,Blue Meadow,1000,Turf,Rainy,Heavy,10
+R0541,2025-05-20,Golden Gate Fields,1000,Turf,Cloudy,Soft,8
+R0542,2025-05-21,Golden Gate Fields,1600,Dirt,Sunny,Firm,8
+R0543,2025-05-23,Blue Meadow,2400,Synthetic,Cloudy,Good,12
+R0544,2025-05-24,Golden Gate Fields,1200,Dirt,Cloudy,Soft,11
+R0545,2025-05-26,Maple Downs,1200,Dirt,Cloudy,Soft,11
+R0546,2025-05-28,Golden Gate Fields,1000,Synthetic,Sunny,Good,10
+R0547,2025-05-29,Dusty Creek,1400,Dirt,Sunny,Good,9
+R0548,2025-05-31,Maple Downs,1400,Turf,Cloudy,Soft,11
+R0549,2025-06-01,Maple Downs,1400,Turf,Sunny,Good,10
+R0550,2025-06-03,Blue Meadow,1000,Turf,Rainy,Heavy,12
+R0551,2025-06-05,Maple Downs,1200,Turf,Sunny,Firm,11
+R0552,2025-06-06,Golden Gate Fields,1400,Synthetic,Cloudy,Soft,10
+R0553,2025-06-08,Golden Gate Fields,1000,Synthetic,Rainy,Soft,11
+R0554,2025-06-09,Maple Downs,1000,Turf,Sunny,Firm,12
+R0555,2025-06-11,Dusty Creek,2400,Synthetic,Sunny,Good,11
+R0556,2025-06-13,Maple Downs,1000,Turf,Cloudy,Soft,12
+R0557,2025-06-14,Dusty Creek,1600,Turf,Sunny,Firm,12
+R0558,2025-06-16,Dusty Creek,1600,Dirt,Rainy,Heavy,10
+R0559,2025-06-17,Golden Gate Fields,1400,Turf,Sunny,Firm,9
+R0560,2025-06-19,Maple Downs,2000,Turf,Sunny,Firm,12
+R0561,2025-06-21,Dusty Creek,2400,Dirt,Cloudy,Soft,9
+R0562,2025-06-22,Blue Meadow,1400,Dirt,Cloudy,Soft,11
+R0563,2025-06-24,Dusty Creek,1200,Turf,Rainy,Soft,8
+R0564,2025-06-25,Blue Meadow,1200,Turf,Sunny,Firm,10
+R0565,2025-06-27,Silverstone Park,2400,Turf,Sunny,Firm,12
+R0566,2025-06-29,Maple Downs,2400,Turf,Cloudy,Soft,9
+R0567,2025-06-30,Golden Gate Fields,1200,Turf,Cloudy,Good,10
+R0568,2025-07-02,Blue Meadow,2000,Turf,Rainy,Heavy,12
+R0569,2025-07-03,Silverstone Park,1400,Dirt,Sunny,Good,9
+R0570,2025-07-05,Silverstone Park,2400,Dirt,Sunny,Good,9
+R0571,2025-07-07,Dusty Creek,1200,Dirt,Cloudy,Soft,8
+R0572,2025-07-08,Maple Downs,1600,Dirt,Rainy,Heavy,10
+R0573,2025-07-10,Blue Meadow,2400,Dirt,Sunny,Firm,10
+R0574,2025-07-11,Dusty Creek,1000,Synthetic,Rainy,Soft,9
+R0575,2025-07-13,Blue Meadow,2400,Dirt,Cloudy,Soft,11
+R0576,2025-07-15,Golden Gate Fields,2400,Turf,Rainy,Soft,12
+R0577,2025-07-16,Dusty Creek,2000,Turf,Sunny,Good,10
+R0578,2025-07-18,Maple Downs,1000,Dirt,Sunny,Firm,12
+R0579,2025-07-19,Blue Meadow,1600,Turf,Rainy,Soft,9
+R0580,2025-07-21,Dusty Creek,1200,Turf,Sunny,Firm,10
+R0581,2025-07-23,Maple Downs,1600,Dirt,Sunny,Good,12
+R0582,2025-07-24,Silverstone Park,2400,Dirt,Cloudy,Good,8
+R0583,2025-07-26,Silverstone Park,1000,Dirt,Sunny,Firm,12
+R0584,2025-07-27,Silverstone Park,1000,Dirt,Sunny,Firm,10
+R0585,2025-07-29,Maple Downs,2400,Turf,Cloudy,Soft,9
+R0586,2025-07-31,Dusty Creek,2000,Dirt,Sunny,Good,10
+R0587,2025-08-01,Blue Meadow,1200,Dirt,Sunny,Firm,12
+R0588,2025-08-03,Silverstone Park,1400,Synthetic,Sunny,Good,9
+R0589,2025-08-04,Maple Downs,1400,Dirt,Cloudy,Soft,11
+R0590,2025-08-06,Silverstone Park,1000,Synthetic,Cloudy,Good,9
+R0591,2025-08-08,Blue Meadow,1400,Dirt,Cloudy,Good,9
+R0592,2025-08-09,Golden Gate Fields,1600,Dirt,Cloudy,Good,12
+R0593,2025-08-11,Silverstone Park,1000,Turf,Rainy,Soft,11
+R0594,2025-08-12,Maple Downs,1600,Turf,Rainy,Heavy,9
+R0595,2025-08-14,Dusty Creek,1600,Turf,Sunny,Firm,9
+R0596,2025-08-16,Blue Meadow,1400,Dirt,Rainy,Heavy,8
+R0597,2025-08-17,Golden Gate Fields,2000,Dirt,Cloudy,Good,8
+R0598,2025-08-19,Maple Downs,1000,Dirt,Sunny,Good,9
+R0599,2025-08-20,Golden Gate Fields,1400,Turf,Cloudy,Good,11
+R0600,2025-08-22,Blue Meadow,1400,Synthetic,Rainy,Heavy,8
+R0601,2025-08-24,Golden Gate Fields,1200,Dirt,Rainy,Heavy,11
+R0602,2025-08-25,Maple Downs,1000,Turf,Sunny,Good,10
+R0603,2025-08-27,Dusty Creek,2000,Turf,Cloudy,Soft,9
+R0604,2025-08-28,Blue Meadow,2000,Turf,Sunny,Firm,8
+R0605,2025-08-30,Maple Downs,1200,Turf,Rainy,Soft,12
+R0606,2025-09-01,Dusty Creek,2000,Turf,Rainy,Soft,11
+R0607,2025-09-02,Blue Meadow,2400,Turf,Sunny,Good,10
+R0608,2025-09-04,Dusty Creek,1200,Turf,Rainy,Soft,9
+R0609,2025-09-05,Blue Meadow,2000,Turf,Cloudy,Soft,9
+R0610,2025-09-07,Blue Meadow,1400,Turf,Cloudy,Soft,9
+R0611,2025-09-09,Blue Meadow,1600,Turf,Sunny,Good,11
+R0612,2025-09-10,Silverstone Park,1400,Dirt,Sunny,Firm,11
+R0613,2025-09-12,Blue Meadow,1200,Synthetic,Rainy,Soft,10
+R0614,2025-09-13,Maple Downs,2400,Dirt,Rainy,Soft,9
+R0615,2025-09-15,Maple Downs,1000,Turf,Sunny,Firm,8
+R0616,2025-09-17,Silverstone Park,1400,Turf,Cloudy,Good,11
+R0617,2025-09-18,Blue Meadow,1000,Dirt,Cloudy,Good,12
+R0618,2025-09-20,Blue Meadow,2400,Dirt,Sunny,Firm,10
+R0619,2025-09-21,Golden Gate Fields,1200,Turf,Rainy,Soft,11
+R0620,2025-09-23,Golden Gate Fields,1400,Dirt,Cloudy,Good,9
+R0621,2025-09-25,Silverstone Park,2400,Turf,Rainy,Heavy,10
+R0622,2025-09-26,Blue Meadow,1200,Synthetic,Sunny,Good,12
+R0623,2025-09-28,Maple Downs,1000,Dirt,Cloudy,Good,8
+R0624,2025-09-29,Maple Downs,2400,Dirt,Sunny,Firm,12
+R0625,2025-10-01,Blue Meadow,1000,Turf,Cloudy,Good,12
+R0626,2025-10-03,Dusty Creek,1000,Turf,Cloudy,Soft,8
+R0627,2025-10-04,Golden Gate Fields,1400,Dirt,Cloudy,Soft,10
+R0628,2025-10-06,Golden Gate Fields,2000,Turf,Cloudy,Soft,10
+R0629,2025-10-07,Dusty Creek,2400,Turf,Rainy,Soft,12
+R0630,2025-10-09,Golden Gate Fields,1000,Turf,Sunny,Good,9
+R0631,2025-10-11,Golden Gate Fields,1400,Dirt,Sunny,Firm,11
+R0632,2025-10-12,Dusty Creek,1000,Synthetic,Sunny,Firm,11
+R0633,2025-10-14,Blue Meadow,2000,Turf,Sunny,Firm,10
+R0634,2025-10-15,Maple Downs,1200,Dirt,Sunny,Good,9
+R0635,2025-10-17,Maple Downs,2400,Dirt,Sunny,Good,10
+R0636,2025-10-19,Silverstone Park,1000,Synthetic,Sunny,Good,9
+R0637,2025-10-20,Blue Meadow,1400,Dirt,Rainy,Heavy,8
+R0638,2025-10-22,Golden Gate Fields,1200,Dirt,Sunny,Firm,11
+R0639,2025-10-23,Dusty Creek,1400,Turf,Sunny,Firm,9
+R0640,2025-10-25,Silverstone Park,2400,Turf,Sunny,Good,11
+R0641,2025-10-27,Blue Meadow,1600,Synthetic,Sunny,Firm,11
+R0642,2025-10-28,Dusty Creek,2000,Dirt,Sunny,Good,9
+R0643,2025-10-30,Golden Gate Fields,2000,Turf,Cloudy,Soft,12
+R0644,2025-10-31,Golden Gate Fields,2000,Turf,Sunny,Firm,9
+R0645,2025-11-02,Maple Downs,2000,Synthetic,Sunny,Good,12
+R0646,2025-11-04,Blue Meadow,1200,Turf,Sunny,Good,10
+R0647,2025-11-05,Dusty Creek,2000,Dirt,Sunny,Good,8
+R0648,2025-11-07,Dusty Creek,1400,Dirt,Cloudy,Soft,12
+R0649,2025-11-08,Silverstone Park,1400,Turf,Sunny,Good,12
+R0650,2025-11-10,Maple Downs,1200,Dirt,Cloudy,Good,9
+R0651,2025-11-12,Blue Meadow,2000,Synthetic,Sunny,Firm,9
+R0652,2025-11-13,Maple Downs,1600,Turf,Sunny,Firm,8
+R0653,2025-11-15,Golden Gate Fields,1400,Synthetic,Sunny,Good,11
+R0654,2025-11-16,Maple Downs,2400,Dirt,Sunny,Good,12
+R0655,2025-11-18,Silverstone Park,1000,Turf,Cloudy,Soft,12
+R0656,2025-11-20,Dusty Creek,1200,Turf,Sunny,Good,9
+R0657,2025-11-21,Silverstone Park,1600,Turf,Cloudy,Good,11
+R0658,2025-11-23,Dusty Creek,1400,Turf,Sunny,Firm,9
+R0659,2025-11-24,Blue Meadow,1600,Dirt,Sunny,Firm,8
+R0660,2025-11-26,Golden Gate Fields,2000,Dirt,Sunny,Good,8
+R0661,2025-11-28,Golden Gate Fields,1400,Turf,Sunny,Firm,9
+R0662,2025-11-29,Golden Gate Fields,2000,Dirt,Sunny,Good,10
+R0663,2025-12-01,Golden Gate Fields,1000,Turf,Rainy,Soft,10
+R0664,2025-12-02,Silverstone Park,1200,Turf,Sunny,Good,9
+R0665,2025-12-04,Silverstone Park,2400,Dirt,Cloudy,Soft,9
+R0666,2025-12-06,Blue Meadow,1400,Turf,Sunny,Firm,9
+R0667,2025-12-07,Silverstone Park,2000,Turf,Cloudy,Soft,11
+R0668,2025-12-09,Blue Meadow,2400,Dirt,Rainy,Heavy,10
+R0669,2025-12-10,Dusty Creek,1400,Dirt,Sunny,Good,10
+R0670,2025-12-12,Maple Downs,2000,Synthetic,Sunny,Firm,8
+R0671,2025-12-14,Silverstone Park,1200,Turf,Cloudy,Soft,10
+R0672,2025-12-15,Maple Downs,1200,Turf,Cloudy,Good,12
+R0673,2025-12-17,Golden Gate Fields,1600,Turf,Cloudy,Good,12
+R0674,2025-12-18,Dusty Creek,1200,Synthetic,Sunny,Firm,11
+R0675,2025-12-20,Silverstone Park,2000,Dirt,Sunny,Good,9
+R0676,2025-12-22,Dusty Creek,1200,Turf,Sunny,Good,10
+R0677,2025-12-23,Silverstone Park,1200,Turf,Sunny,Firm,8
+R0678,2025-12-25,Dusty Creek,1200,Dirt,Sunny,Firm,10
+R0679,2025-12-26,Dusty Creek,1600,Turf,Cloudy,Good,10
+R0680,2025-12-28,Golden Gate Fields,1000,Dirt,Sunny,Firm,8
+R0681,2025-12-30,Blue Meadow,1000,Synthetic,Sunny,Good,10
+R0682,2025-12-31,Maple Downs,1600,Turf,Sunny,Firm,8
+R0683,2026-01-02,Blue Meadow,1400,Synthetic,Sunny,Firm,12
+R0684,2026-01-03,Dusty Creek,1400,Dirt,Sunny,Firm,10
+R0685,2026-01-05,Dusty Creek,1000,Turf,Sunny,Firm,10
+R0686,2026-01-07,Silverstone Park,1400,Synthetic,Cloudy,Soft,9
+R0687,2026-01-08,Maple Downs,2400,Dirt,Sunny,Firm,12
+R0688,2026-01-10,Silverstone Park,1400,Dirt,Sunny,Firm,8
+R0689,2026-01-11,Maple Downs,2400,Dirt,Cloudy,Good,9
+R0690,2026-01-13,Golden Gate Fields,1000,Dirt,Rainy,Heavy,10
+R0691,2026-01-15,Maple Downs,2000,Synthetic,Sunny,Firm,9
+R0692,2026-01-16,Silverstone Park,1600,Turf,Sunny,Good,12
+R0693,2026-01-18,Golden Gate Fields,2000,Turf,Sunny,Good,10
+R0694,2026-01-19,Golden Gate Fields,1600,Dirt,Sunny,Good,10
+R0695,2026-01-21,Golden Gate Fields,1600,Turf,Rainy,Heavy,12
+R0696,2026-01-23,Dusty Creek,2000,Dirt,Sunny,Firm,10
+R0697,2026-01-24,Silverstone Park,1200,Turf,Sunny,Firm,11
+R0698,2026-01-26,Silverstone Park,2000,Synthetic,Cloudy,Soft,8
+R0699,2026-01-27,Silverstone Park,1200,Turf,Rainy,Soft,12
+R0700,2026-01-29,Silverstone Park,1200,Synthetic,Cloudy,Soft,12

@@ -1,0 +1,11 @@
+race_id,horse_id,jockey_id,post_position,jockey_weight_kg,avg_finish_last5
+R_NEXT,H039,J05,1,57.6,4.4
+R_NEXT,H020,J15,2,54.2,7.4
+R_NEXT,H019,J01,3,54.4,2.0
+R_NEXT,H021,J07,4,56.3,8.0
+R_NEXT,H022,J09,5,58.8,7.6
+R_NEXT,H032,J04,6,54.1,5.4
+R_NEXT,H038,J14,7,55.5,5.8
+R_NEXT,H031,J03,8,52.1,9.0
+R_NEXT,H029,J02,9,59.3,6.0
+R_NEXT,H001,J13,10,62.3,2.2
