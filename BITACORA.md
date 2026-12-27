@@ -59,7 +59,7 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
 | :--- | ---: | :--- |
 | Azar | **10.1%** | Promedio de `1 / num_runners` |
 | Mayor `top_speed_rating` (ingenuo) | **46.4%** | 325 / 700 carreras |
-| Favorito de mercado (`odds` mínimo) | **68.8%** | 416 / 605 carreras completas (**solo benchmark**) |
+| Favorito de mercado (`odds` mínimo) | **69.6%** | 421 / 605 carreras completas (**solo benchmark**; desempate por orden de salida en pandas) |
 
 ### Alertas del entorno local resueltas
 - Existía un repo Git vacío accidental en `C:\Users\UserGPC\.git`. **No se toca ni se hace commit ahí**; inicializamos un repo Git propio y aislado dentro de `C:\Users\UserGPC\Downloads\archive (1)`.
@@ -78,8 +78,15 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
 | `src/__init__.py` | 2 | Creado | Convierte `src/` en un paquete Python importable con `python -m src.<modulo>`. |
 | `src/config.py` | 2 | Creado | Fuente única de verdad para rutas de los 6 CSV, semilla (`42`), split temporal (`70/15/15`), targets (`speed_mps`, `delta_to_race_mean`) y listas explícitas *anti-leakage* (`FORBIDDEN_FEATURES`, `SUSPECT_STATIC_FEATURES`, `TRAP_CATEGORICAL_FEATURES`). |
 | `src/data_loader.py` | 2 | Creado | Carga los 6 CSV, renombra columnas homónimas (`horse_weight_kg`, `jockey_base_weight_kg`), ejecuta 15+ aserciones de integridad (llaves, nulos, 1 ganador/carrera, monotonicidad tiempo-posición, ausencia de `odds` en `R_NEXT`) y construye `history_df` (7,054 × 33) + `upcoming_df` (10 × 27) con targets continuos. |
+| `src/eda.py` | 3 | Creado | Genera 5 gráficos PNG de alta resolución y el reporte markdown `reports/eda_summary.md` de forma reproducible. |
+| `reports/01_target_and_margins.png` | 3 | Generado | Compara `finish_time_sec` crudo vs `speed_mps` normalizado y muestra el margen ganador 2.º − 1.º (`mediana = 0.45 s`). |
+| `reports/02_stamina_speed_by_distance.png` | 3 | Generado | Demuestra la inversión de `stamina_rating` al subir la distancia (`+0.111` en 1000 m → `-0.134` en 2000 m / `R_NEXT` → `-0.306` en 2400 m). |
+| `reports/03_feature_correlations.png` | 3 | Generado | Ranking de correlaciones con `speed_mps`, marcando `odds` (prohibida) y `career_win_rate_pct` (sospechosa de fuga). |
+| `reports/04_context_and_horse_affinities.png` | 3 | Generado | Efecto de condición, superficie, posición de partida y desviación estándar de afinidades caballo × contexto. |
+| `reports/05_r_next_profile.png` | 3 | Generado | Mapa `top_speed_rating` vs `stamina_rating` (color = `avg_finish_last5`) de los 10 caballos de `R_NEXT`. |
+| `reports/eda_summary.md` | 3 | Generado | Reporte consolidado en Markdown con los 5 gráficos incrustados y todas las tablas exactas (visible en GitHub). |
 
-*(Aquí iremos agregando los demás `src/*.py`, gráficos de `reports/`, modelos en `models/` y `reports/upcoming_prediction.csv` a medida que los fabriquemos).*
+*(Aquí iremos agregando los demás `src/*.py`, modelos en `models/` y `reports/upcoming_prediction.csv` a medida que los fabriquemos).*
 
 ---
 
@@ -87,8 +94,8 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
 
 - [x] **Paso 0 — Git, GitHub y Bitácora** *(completado y subido a GitHub: commit `ab43acf` en `origin/main`)*
 - [x] **Paso 1 — Verificar entorno Python y `requirements.txt`** *(Python 3.13.9 en Anaconda verificado; commit `71a3308`)*
-- [x] **Paso 2 — `src/config.py` y `src/data_loader.py` (carga e integridad)** *(validado: 7,054 históricas + 10 `R_NEXT`)*
-- [ ] **Paso 3 — `src/eda.py` (gráficos exploratorios en `reports/`)**
+- [x] **Paso 2 — `src/config.py` y `src/data_loader.py` (carga e integridad)** *(validado: 7,054 históricas + 10 `R_NEXT`; commit `15a77e0`)*
+- [x] **Paso 3 — `src/eda.py` (gráficos exploratorios en `reports/`)** *(5 PNGs + `reports/eda_summary.md`)*
 - [ ] **Paso 4 — `src/metrics.py` (split temporal estricto + métricas de ranking)**
 - [ ] **Paso 5 — Baseline regresor extremo a extremo (`Ridge` sobre `speed_mps`)**
 - [ ] **Paso 6 — `src/features.py` (features causales, interacciones, ablación y test *anti-leakage*)**
@@ -127,9 +134,17 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
     - Próxima carrera (`R_NEXT`, `2026-12-12`): `10` filas × `27` cols.
     - Exactamente `27` columnas compartidas y `6` solo en histórico (`delta_to_race_mean`, `finish_position`, `finish_time_sec`, `odds`, `speed_mps`, `won`), coincidentes al 100% con `FORBIDDEN_FEATURES`.
 
+### 2026-12-27 — Paso 3 (`src/eda.py` y `reports/`)
+- **Hecho:**
+  - Creado `src/eda.py` y ejecutado con `& "C:\Users\UserGPC\anaconda3\python.exe" -m src.eda`.
+  - Generados 5 PNGs (`01_target_and_margins.png` a `05_r_next_profile.png`) y `reports/eda_summary.md`.
+  - Inspección visual completada: ajustadas posiciones de etiquetas en `02_stamina_speed_by_distance.png` y `05_r_next_profile.png` para evitar solapamientos.
+  - Nota de exactitud: corregido el benchmark de favorito de mercado (`odds` mínimo) de `68.8%` a **`69.6%`** (`421/605`), ya que la comprobación inicial con tuplas `(odds, won)` desempataba siempre a favor de `won=0`.
+  - Lectura deportiva preliminar en `R_NEXT` (2000 m, Turf, Soft): tensión clara entre `H001 Brave Flash` (máxima velocidad `85.7`, `last5=2.2`, pero menor resistencia `60.3`), `H019 Noble Arrow` (`last5=2.0`, equilibrado `75.8`/`68.9`) y `H032 Thunder Blaze` (alta resistencia `79.8`, velocidad `75.2`).
+
 ---
 
 ## 6. Dónde quedamos / Próximo paso
 
-- **Estado actual:** Datos cargados, unidos sin ambigüedades y validados con reglas automáticas *anti-leakage*.
-- **Próximo paso (Paso 3):** Crear `src/eda.py` para generar gráficos exploratorios claros en `reports/` (distribución de `speed_mps` y márgenes, interacción `stamina_rating × distance_m`, efecto de `track_condition`/`surface`, afinidad caballo × condición y benchmark de `odds`).
+- **Estado actual:** EDA visual reproducible completo en `reports/eda_summary.md` (con 5 gráficos listos para ver localmente y en GitHub).
+- **Próximo paso (Paso 4):** Crear `src/metrics.py` con el split temporal estricto por `date`/`race_id` (`70%` Train / `15%` Val / `15%` Test) y las métricas de regresión (`MAE`, `RMSE`, `R²`) + ranking por carrera (`Top-1`, `Top-3`, `MRR`, `Spearman`), y evaluar los 3 baselines sobre Val y Test.
