@@ -75,16 +75,19 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
 | `README.md` | 0 | Creado | Portada del repositorio en GitHub: objetivo, tabla de CSVs, estructura objetivo, entorno de Python y enlace a esta bitácora. |
 | `BITACORA.md` | 0 | Creado / Vivo | Este registro vivo de continuidad: arquitectura, hallazgos, inventario de cada archivo creado, historial de avances, métricas y próximo paso. |
 | `requirements.txt` | 1 | Creado | Fija las versiones exactas verificadas en Anaconda (`Python 3.13.9`) para que cualquiera pueda reproducir el proyecto con `pip install -r requirements.txt`. |
+| `src/__init__.py` | 2 | Creado | Convierte `src/` en un paquete Python importable con `python -m src.<modulo>`. |
+| `src/config.py` | 2 | Creado | Fuente única de verdad para rutas de los 6 CSV, semilla (`42`), split temporal (`70/15/15`), targets (`speed_mps`, `delta_to_race_mean`) y listas explícitas *anti-leakage* (`FORBIDDEN_FEATURES`, `SUSPECT_STATIC_FEATURES`, `TRAP_CATEGORICAL_FEATURES`). |
+| `src/data_loader.py` | 2 | Creado | Carga los 6 CSV, renombra columnas homónimas (`horse_weight_kg`, `jockey_base_weight_kg`), ejecuta 15+ aserciones de integridad (llaves, nulos, 1 ganador/carrera, monotonicidad tiempo-posición, ausencia de `odds` en `R_NEXT`) y construye `history_df` (7,054 × 33) + `upcoming_df` (10 × 27) con targets continuos. |
 
-*(Aquí iremos agregando `src/*.py`, gráficos de `reports/`, modelos en `models/` y `reports/upcoming_prediction.csv` a medida que los fabriquemos).*
+*(Aquí iremos agregando los demás `src/*.py`, gráficos de `reports/`, modelos en `models/` y `reports/upcoming_prediction.csv` a medida que los fabriquemos).*
 
 ---
 
 ## 4. Hoja de ruta y estado de los pasos
 
 - [x] **Paso 0 — Git, GitHub y Bitácora** *(completado y subido a GitHub: commit `ab43acf` en `origin/main`)*
-- [x] **Paso 1 — Verificar entorno Python y `requirements.txt`** *(Python 3.13.9 en Anaconda verificado)*
-- [ ] **Paso 2 — `src/config.py` y `src/data_loader.py` (carga e integridad)**
+- [x] **Paso 1 — Verificar entorno Python y `requirements.txt`** *(Python 3.13.9 en Anaconda verificado; commit `71a3308`)*
+- [x] **Paso 2 — `src/config.py` y `src/data_loader.py` (carga e integridad)** *(validado: 7,054 históricas + 10 `R_NEXT`)*
 - [ ] **Paso 3 — `src/eda.py` (gráficos exploratorios en `reports/`)**
 - [ ] **Paso 4 — `src/metrics.py` (split temporal estricto + métricas de ranking)**
 - [ ] **Paso 5 — Baseline regresor extremo a extremo (`Ridge` sobre `speed_mps`)**
@@ -112,9 +115,21 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
   - Creado `requirements.txt` con versiones exactas.
   - Nota de comando estándar: usar `& "C:\Users\UserGPC\anaconda3\python.exe"` (porque el `python` del PATH apunta a un venv distinto sin librerías de ML).
 
+### 2026-12-27 — Paso 2 (`src/config.py` y `src/data_loader.py`)
+- **Hecho:**
+  - Creados `src/__init__.py`, `src/config.py` y `src/data_loader.py`.
+  - Ejecutado `& "C:\Users\UserGPC\anaconda3\python.exe" -m src.data_loader`: **VALIDACIÓN DE DATOS OK**.
+  - Resultado exacto:
+    - Histórico: `7,054` filas × `33` cols (`700` carreras, `2023-01-07` → `2026-01-29`).
+    - Targets continuos válidos: `6,977` (`77` nulos en `finish_time_sec`, 4 de ellos ganadores; se conservan para historiales causales).
+    - `speed_mps`: `min=15.733`, `med=16.459`, `max=17.159`.
+    - `delta_to_race_mean`: `min=-4.370`, `std=1.009`, `max=3.536`.
+    - Próxima carrera (`R_NEXT`, `2026-12-12`): `10` filas × `27` cols.
+    - Exactamente `27` columnas compartidas y `6` solo en histórico (`delta_to_race_mean`, `finish_position`, `finish_time_sec`, `odds`, `speed_mps`, `won`), coincidentes al 100% con `FORBIDDEN_FEATURES`.
+
 ---
 
 ## 6. Dónde quedamos / Próximo paso
 
-- **Estado actual:** Git/GitHub conectado (`origin/main`) y entorno Python documentado en `requirements.txt`.
-- **Próximo paso (Paso 2):** Crear `src/__init__.py`, `src/config.py` (rutas, constantes, semilla y exclusión explícita de columnas con *leakage*/no disponibles) y `src/data_loader.py` (carga y unión validada de los 6 CSV).
+- **Estado actual:** Datos cargados, unidos sin ambigüedades y validados con reglas automáticas *anti-leakage*.
+- **Próximo paso (Paso 3):** Crear `src/eda.py` para generar gráficos exploratorios claros en `reports/` (distribución de `speed_mps` y márgenes, interacción `stamina_rating × distance_m`, efecto de `track_condition`/`surface`, afinidad caballo × condición y benchmark de `odds`).
