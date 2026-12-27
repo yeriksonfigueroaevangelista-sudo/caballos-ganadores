@@ -88,6 +88,8 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
 | `src/metrics.py` | 4 | Creado | Implementa split temporal estricto (`temporal_race_split` 70/15/15 con asserts *anti-leakage*), métricas de regresión (`MAE`, `RMSE`, `R²`), ranking por carrera (`Top-1`, `Top-3`, `MRR`, `Spearman`), `softmax_race_probs` y evaluación de baselines en Val y Test. |
 | `src/baseline.py` | 5 | Creado | Primer regresor extremo a extremo (`Ridge(alpha=10)`) sobre features básicas limpias (assert bloqueando `odds`, `color`, `career_win_rate_pct` e IDs). Compara `speed_mps` vs `delta_to_race_mean` únicamente en Val y exporta `reports/baseline_results.csv`. |
 | `reports/baseline_results.csv` | 5 | Generado | Tabla numérica con las métricas exactas del baseline en Val para comparar contra los modelos mejorados en Pasos 6–7. |
+| `src/features.py` | 6 | Creado | Motor de features 100% causal (iteración carrera por carrera): interacciones físicas (`stamina_rating × distance_m`, etc.), historiales Bayesianos/EWMA de caballo y jinete, afinidades `caballo × condición/distancia/superficie/pista`, features relativas a la carrera, test automático *anti-leakage* y ablación en Val. |
+| `reports/feature_ablation.csv` | 6 | Generado | Resultados exactos de la ablación progresiva por grupo de features en Val (incluyendo descarte de `career_win_rate_pct`). |
 
 *(Aquí iremos agregando los demás `src/*.py`, modelos en `models/` y `reports/upcoming_prediction.csv` a medida que los fabriquemos).*
 
@@ -100,8 +102,8 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
 - [x] **Paso 2 — `src/config.py` y `src/data_loader.py` (carga e integridad)** *(validado: 7,054 históricas + 10 `R_NEXT`; commit `15a77e0`)*
 - [x] **Paso 3 — `src/eda.py` (gráficos exploratorios en `reports/`)** *(5 PNGs + `reports/eda_summary.md`; commit `b97dfaf`)*
 - [x] **Paso 4 — `src/metrics.py` (split temporal estricto + métricas de ranking)** *(Train 490 / Val 105 / Test 105; commit `f889144`)*
-- [x] **Paso 5 — Baseline regresor extremo a extremo (`Ridge` sobre `speed_mps`)** *(Val Top-1 `46.7%` / `47.6%`, `delta_to_race_mean`)*
-- [ ] **Paso 6 — `src/features.py` (features causales, interacciones, ablación y test *anti-leakage*)**
+- [x] **Paso 5 — Baseline regresor extremo a extremo (`Ridge` sobre `speed_mps`)** *(Val Top-1 `46.7%` / `47.6%`; commit `40f5cd3`)*
+- [x] **Paso 6 — `src/features.py` (features causales, interacciones, ablación y test *anti-leakage*)** *(Spearman `0.710 → 0.822`, Top-3 `81.9% → 91.4%`, Top-1 hasta `53.3%`)*
 - [ ] **Paso 7 — `src/train.py` (comparativa de regresores + *challenger* + calibración *softmax* + test final)**
 - [ ] **Paso 8 — `src/predict_upcoming.py` (predicción de `R_NEXT` y cierre)**
 
@@ -163,9 +165,19 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
     - `delta_to_race_mean`: `MAE=0.5281` | `RMSE=0.6790` | `R²=0.511` | **Top-1 `47.6%`** | Top-3 `82.9%` | MRR `0.660` | Spearman `0.710`.
   - **Diagnóstico clave:** `stamina_rating` no entra ni en el top 10 de coeficientes porque el modelo lineal aún no tiene `stamina_rating × distance_m`, ni afinidad `caballo × condición/distancia`, ni historial causal del caballo/jinete. Hay **~21 puntos de brecha** hasta el favorito de mercado en Val (`68.5%`, Spearman `0.853`).
 
+### 2026-12-27 — Paso 6 (`src/features.py`)
+- **Hecho:**
+  - Creado y ejecutado `src/features.py` con iteración estrictamente cronológica carrera por carrera.
+  - **Test automático *anti-leakage*:** **OK** (carrera sonda `R0351`; `351` carreras previas/propia bit-for-bit idénticas al corromper tiempos y ganador; sensibilidad confirmada en carreras posteriores).
+  - **Nulos en `R_NEXT` con todas las features:** **ninguno**.
+  - **Ablación en Val (`Ridge alpha=25`, Test reservado):**
+    - `speed_mps`: `01_base` (`R²=0.574`, Top-1 `45.7%`, Top-3 `81.9%`, Spearman `0.710`) → `03_+historial_causal` (`R²=0.721`, **Top-1 `53.3%`**, **Top-3 `91.4%`**, Spearman `0.813`) → `05_+relativas_carrera` (**`R²=0.739`**, **`MAE=0.0761`**, Top-3 `91.4%`, **Spearman `0.822`**).
+    - `delta_to_race_mean`: `01_base` (`R²=0.511`, MAE `0.5280`, Spearman `0.710`) → `05_+relativas_carrera` (**`R²=0.726`**, **MAE `0.4023 s`**, Top-1 `51.4%`, Spearman `0.816`).
+  - **Decisión sobre `career_win_rate_pct` (sospechosa):** **DESCARTADA definitivamente.** No mejora ranking ni Spearman sobre nuestras features causales (`49.5% → 49.5%` en `speed_mps`, `51.4% → 50.5%` en `delta_to_race_mean`).
+
 ---
 
 ## 6. Dónde quedamos / Próximo paso
 
-- **Estado actual:** Piso real del baseline establecido en `reports/baseline_results.csv` (`Top-1 = 46.7%–47.6%`, `Spearman = 0.709–0.710` en Val).
-- **Próximo paso (Paso 6):** Crear `src/features.py` con ingeniería de features **estrictamente causal** (interacción `stamina_rating × distance_m`, `top_speed_rating × distance_m`, promedios/EWMA causales de rendimiento por caballo y jinete, afinidades suavizadas `caballo × condición/distancia/superficie`, features relativas a sus rivales en la carrera), test automático de causalidad y tabla de ablación en Val (incluyendo prueba con vs. sin `career_win_rate_pct`).
+- **Estado actual:** Features causales validadas (0 fugas, 0 nulos en `R_NEXT`), `R²` subió de `0.574 → 0.739` y `Spearman` de `0.710 → 0.822` en Val (cerca del benchmark `odds` `0.853`).
+- **Próximo paso (Paso 7):** Crear `src/train.py` para comparar familias de regresores (`Ridge` afinado, `ElasticNet`, `HuberRegressor`, `HistGradientBoostingRegressor`, `RandomForestRegressor`, `ExtraTreesRegressor`) + **ensamble de regresores** + *challenger* de clasificación (`LogisticRegression` sobre `won` con las mismas features), elegir el ganador en **Val**, calibrar la temperatura *softmax*, evaluar **una sola vez en Test**, generar gráficos de importancia y errores en `reports/` y guardar `models/best_model.joblib`.
