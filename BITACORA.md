@@ -90,8 +90,14 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
 | `reports/baseline_results.csv` | 5 | Generado | Tabla numérica con las métricas exactas del baseline en Val para comparar contra los modelos mejorados en Pasos 6–7. |
 | `src/features.py` | 6 | Creado | Motor de features 100% causal (iteración carrera por carrera): interacciones físicas (`stamina_rating × distance_m`, etc.), historiales Bayesianos/EWMA de caballo y jinete, afinidades `caballo × condición/distancia/superficie/pista`, features relativas a la carrera, test automático *anti-leakage* y ablación en Val. |
 | `reports/feature_ablation.csv` | 6 | Generado | Resultados exactos de la ablación progresiva por grupo de features en Val (incluyendo descarte de `career_win_rate_pct`). |
+| `src/train.py` | 7 | Creado | Compara 12 configuraciones de regresores (`Ridge`, `Huber`, `ElasticNet`, `HistGBR`, `RandomForest`, `ExtraTrees`) en 2 targets + *challenger* `LogisticRegression`, calibra temperatura *softmax* en Val, evalúa **una sola vez en Test**, genera diagnóstico/análisis de errores y guarda el modelo reentrenado en las 700 carreras. |
+| `reports/model_comparison_val.csv` | 7 | Generado | Ranking completo de los 25 experimentos evaluados en Val (`MRR`, `Spearman`, `Top-1`, `Top-3`, `MAE`, `R²`). |
+| `reports/final_test_metrics.csv` | 7 | Generado | Tabla final en Test (105 carreras intactas): ingenuo vs baseline vs mejor regresor vs *challenger* vs `odds`. |
+| `reports/error_analysis_test.csv` | 7 | Generado | Detalle de las 49 carreras de Test donde el ganador no fue nuestro #1 (41/49 quedaron en Top-3). |
+| `reports/06_model_diagnostics.png` | 7 | Generado | 4 paneles en Test: real vs predicho, residuos, top-15 importancia por permutación y curva de calibración *softmax*. |
+| `models/best_model.joblib` | 7 | Guardado | Bundle serializado (`4.96 MB`) del `RandomForest(d=8)` ganador reentrenado en las `6,977` filas válidas de las 700 carreras + `temperature=0.0727` y metadatos. |
 
-*(Aquí iremos agregando los demás `src/*.py`, modelos en `models/` y `reports/upcoming_prediction.csv` a medida que los fabriquemos).*
+*(Aquí agregaremos `src/predict_upcoming.py` y `reports/upcoming_prediction.csv` en el Paso 8).*
 
 ---
 
@@ -103,8 +109,8 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
 - [x] **Paso 3 — `src/eda.py` (gráficos exploratorios en `reports/`)** *(5 PNGs + `reports/eda_summary.md`; commit `b97dfaf`)*
 - [x] **Paso 4 — `src/metrics.py` (split temporal estricto + métricas de ranking)** *(Train 490 / Val 105 / Test 105; commit `f889144`)*
 - [x] **Paso 5 — Baseline regresor extremo a extremo (`Ridge` sobre `speed_mps`)** *(Val Top-1 `46.7%` / `47.6%`; commit `40f5cd3`)*
-- [x] **Paso 6 — `src/features.py` (features causales, interacciones, ablación y test *anti-leakage*)** *(Spearman `0.710 → 0.822`, Top-3 `81.9% → 91.4%`, Top-1 hasta `53.3%`)*
-- [ ] **Paso 7 — `src/train.py` (comparativa de regresores + *challenger* + calibración *softmax* + test final)**
+- [x] **Paso 6 — `src/features.py` (features causales, interacciones, ablación y test *anti-leakage*)** *(Spearman `0.710 → 0.822`, Top-3 `81.9% → 91.4%`; commit `204157f`)*
+- [x] **Paso 7 — `src/train.py` (comparativa de regresores + *challenger* + calibración *softmax* + test final)** *(Test: `RandomForest(d=8)` Top-1 `53.3%`, Top-3 `92.4%`, `R²=0.741`)*
 - [ ] **Paso 8 — `src/predict_upcoming.py` (predicción de `R_NEXT` y cierre)**
 
 ---
@@ -175,9 +181,23 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
     - `delta_to_race_mean`: `01_base` (`R²=0.511`, MAE `0.5280`, Spearman `0.710`) → `05_+relativas_carrera` (**`R²=0.726`**, **MAE `0.4023 s`**, Top-1 `51.4%`, Spearman `0.816`).
   - **Decisión sobre `career_win_rate_pct` (sospechosa):** **DESCARTADA definitivamente.** No mejora ranking ni Spearman sobre nuestras features causales (`49.5% → 49.5%` en `speed_mps`, `51.4% → 50.5%` en `delta_to_race_mean`).
 
+### 2026-12-27 — Paso 7 (`src/train.py`, Test final y modelo guardado)
+- **Hecho:**
+  - Creado y ejecutado `src/train.py` (25 modelos evaluados en Val).
+  - **Ganador de regresión en Val:** `RandomForest(d=8)` con target `speed_mps` (`MRR=0.729`, `Spearman=0.815`, `Top-1=55.2%`, `R²=0.739`, `temperature=0.0727`).
+  - **Evaluación única en Test intacto (`105` carreras):**
+    - Mayor `top_speed_rating` (ingenuo): Top-1 `40.0%` | Top-3 `84.8%` | MRR `0.628` | Spearman `0.709`.
+    - Baseline `Ridge` (Paso 5): Top-1 `43.8%` | Top-3 `82.9%` | MRR `0.657` | Spearman `0.717`.
+    - **Nuestro mejor regresor (`RandomForest(d=8)` sobre `speed_mps`):** **Top-1 `53.3%`** | **Top-3 `92.4%`** | **MRR `0.729`** | **Spearman `0.799`** | `MAE=0.0763` | `RMSE=0.0979` | `R²=0.741` | `log_loss=1.120` | `Brier=0.0581`.
+    - *Challenger* `LogReg(C=0.2)` sobre `won`: Top-1 `55.2%` | Top-3 `92.4%` | MRR `0.737` | Spearman `0.805` *(prácticamente empatado con la regresión)*.
+    - Favorito de mercado (`odds`, solo benchmark): Top-1 `76.8%` | Top-3 `94.9%` | MRR `0.860` | Spearman `0.841` (`n=99`).
+  - **Análisis de errores:** `49/105` errores Top-1 en Test, pero en **`41` de esos `49` (`83.7%`) el ganador real fue Top-3**.
+  - **Features más importantes (permutación en Test):** `horse_avg_finish_causal`, `horse_combo_affinity`, `jockey_delta_spd_mean_s`, `top_speed_rating`, `jockey_delta_spd_mean_s_diff_race`, `horse_delta_spd_mean_s`.
+  - Guardado `models/best_model.joblib` (`4.96 MB`) reentrenado en las `6,977` filas válidas de las 700 carreras.
+
 ---
 
 ## 6. Dónde quedamos / Próximo paso
 
-- **Estado actual:** Features causales validadas (0 fugas, 0 nulos en `R_NEXT`), `R²` subió de `0.574 → 0.739` y `Spearman` de `0.710 → 0.822` en Val (cerca del benchmark `odds` `0.853`).
-- **Próximo paso (Paso 7):** Crear `src/train.py` para comparar familias de regresores (`Ridge` afinado, `ElasticNet`, `HuberRegressor`, `HistGradientBoostingRegressor`, `RandomForestRegressor`, `ExtraTreesRegressor`) + **ensamble de regresores** + *challenger* de clasificación (`LogisticRegression` sobre `won` con las mismas features), elegir el ganador en **Val**, calibrar la temperatura *softmax*, evaluar **una sola vez en Test**, generar gráficos de importancia y errores en `reports/` y guardar `models/best_model.joblib`.
+- **Estado actual:** Modelo ganador validado, calibrado, evaluado en Test y serializado en `models/best_model.joblib`.
+- **Próximo paso (Paso 8 — final):** Crear `src/predict_upcoming.py` para cargar `models/best_model.joblib`, generar las features causales de **`R_NEXT`** (`2026-12-12`, Blue Meadow, 2000 m, Turf, Rainy, Soft), emitir ranking 1–10 con `pred_speed_mps` y probabilidades de victoria calibradas en `reports/upcoming_prediction.csv`, y cerrar `BITACORA.md` + `README.md`.
