@@ -96,22 +96,23 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
 | `reports/error_analysis_test.csv` | 7 | Generado | Detalle de las 49 carreras de Test donde el ganador no fue nuestro #1 (41/49 quedaron en Top-3). |
 | `reports/06_model_diagnostics.png` | 7 | Generado | 4 paneles en Test: real vs predicho, residuos, top-15 importancia por permutación y curva de calibración *softmax*. |
 | `models/best_model.joblib` | 7 | Guardado | Bundle serializado (`4.96 MB`) del `RandomForest(d=8)` ganador reentrenado en las `6,977` filas válidas de las 700 carreras + `temperature=0.0727` y metadatos. |
-
-*(Aquí agregaremos `src/predict_upcoming.py` y `reports/upcoming_prediction.csv` en el Paso 8).*
+| `src/predict_upcoming.py` | 8 | Creado | Carga `models/best_model.joblib`, calcula features causales de `R_NEXT`, verifica 0 nulos y suma de probabilidades = `100%`, y exporta el ranking 1–10 en CSV y PNG. |
+| `reports/upcoming_prediction.csv` | 8 | Generado | Predicción final completa para los 10 caballos de `R_NEXT` con velocidad, tiempo estimado, probabilidad y drivers causales. |
+| `reports/07_upcoming_prediction.png` | 8 | Generado | Visualización en 2 paneles de probabilidades calibradas y margen en segundos respecto al #1 para `R_NEXT`. |
 
 ---
 
 ## 4. Hoja de ruta y estado de los pasos
 
-- [x] **Paso 0 — Git, GitHub y Bitácora** *(completado y subido a GitHub: commit `ab43acf` en `origin/main`)*
-- [x] **Paso 1 — Verificar entorno Python y `requirements.txt`** *(Python 3.13.9 en Anaconda verificado; commit `71a3308`)*
-- [x] **Paso 2 — `src/config.py` y `src/data_loader.py` (carga e integridad)** *(validado: 7,054 históricas + 10 `R_NEXT`; commit `15a77e0`)*
-- [x] **Paso 3 — `src/eda.py` (gráficos exploratorios en `reports/`)** *(5 PNGs + `reports/eda_summary.md`; commit `b97dfaf`)*
-- [x] **Paso 4 — `src/metrics.py` (split temporal estricto + métricas de ranking)** *(Train 490 / Val 105 / Test 105; commit `f889144`)*
-- [x] **Paso 5 — Baseline regresor extremo a extremo (`Ridge` sobre `speed_mps`)** *(Val Top-1 `46.7%` / `47.6%`; commit `40f5cd3`)*
-- [x] **Paso 6 — `src/features.py` (features causales, interacciones, ablación y test *anti-leakage*)** *(Spearman `0.710 → 0.822`, Top-3 `81.9% → 91.4%`; commit `204157f`)*
-- [x] **Paso 7 — `src/train.py` (comparativa de regresores + *challenger* + calibración *softmax* + test final)** *(Test: `RandomForest(d=8)` Top-1 `53.3%`, Top-3 `92.4%`, `R²=0.741`)*
-- [ ] **Paso 8 — `src/predict_upcoming.py` (predicción de `R_NEXT` y cierre)**
+- [x] **Paso 0 — Git, GitHub y Bitácora** *(commit `ab43acf`)*
+- [x] **Paso 1 — Verificar entorno Python y `requirements.txt`** *(commit `71a3308`)*
+- [x] **Paso 2 — `src/config.py` y `src/data_loader.py` (carga e integridad)** *(commit `15a77e0`)*
+- [x] **Paso 3 — `src/eda.py` (gráficos exploratorios en `reports/`)** *(commit `b97dfaf`)*
+- [x] **Paso 4 — `src/metrics.py` (split temporal estricto + métricas de ranking)** *(commit `f889144`)*
+- [x] **Paso 5 — Baseline regresor extremo a extremo (`Ridge` sobre `speed_mps`)** *(commit `40f5cd3`)*
+- [x] **Paso 6 — `src/features.py` (features causales, interacciones, ablación y test *anti-leakage*)** *(commit `204157f`)*
+- [x] **Paso 7 — `src/train.py` (comparativa de regresores + *challenger* + calibración *softmax* + test final)** *(commit `da27725`)*
+- [x] **Paso 8 — `src/predict_upcoming.py` (predicción de `R_NEXT` y cierre)** *(completado)*
 
 ---
 
@@ -195,9 +196,25 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
   - **Features más importantes (permutación en Test):** `horse_avg_finish_causal`, `horse_combo_affinity`, `jockey_delta_spd_mean_s`, `top_speed_rating`, `jockey_delta_spd_mean_s_diff_race`, `horse_delta_spd_mean_s`.
   - Guardado `models/best_model.joblib` (`4.96 MB`) reentrenado en las `6,977` filas válidas de las 700 carreras.
 
+### 2026-12-27 — Paso 8 (`src/predict_upcoming.py` y cierre del proyecto)
+- **Hecho:**
+  - Creado y ejecutado `src/predict_upcoming.py` sobre `R_NEXT` (`2026-12-12`, Blue Meadow, `2000 m`, Turf, Rainy, Soft).
+  - Verificaciones superadas: `10` filas, `0` valores nulos en features, suma de probabilidades = **`100.00%`**.
+  - **Ranking predicho para `R_NEXT`:**
+    1. **`H001` Brave Flash** (`J13`): `16.5485 m/s` (`120.86 s`) · **`25.7%`** (`spd=85.7`, `sta=60.3`, `last5=2.2`, `combo=+0.079`)
+    2. **`H019` Noble Arrow** (`J01`): `16.5226 m/s` (`121.05 s`, `+0.19 s`) · **`18.0%`** (`spd=75.8`, `sta=68.9`, `last5=2.0`, `combo=+0.051`)
+    3. **`H038` Velvet Pickle** (`J14`): `16.5050 m/s` (`121.18 s`, `+0.32 s`) · **`14.1%`** (`spd=71.5`, `sta=67.4`, `last5=5.8`, `combo=-0.034`; impulsado por jinete fuerte `J14`)
+    4. **`H032` Thunder Blaze** (`J04`): `16.4937 m/s` (`121.26 s`, `+0.40 s`) · **`12.1%`** (mejor `combo=+0.124` y `sta=79.8`)
+    5. `H022` Pepper Hooves (`7.8%`), 6. `H020` Noble Muffin (`5.9%`), 7. `H029` Silver Whisper (`5.4%`), 8. `H021` Noble Pancake (`5.2%`), 9. `H031` Sunny Dancer (`3.0%`), 10. `H039` Wild Pickle (`2.8%`).
+  - Generados `reports/upcoming_prediction.csv` y `reports/07_upcoming_prediction.png`.
+  - Actualizados `README.md` y `BITACORA.md` con cierre completo del proyecto.
+
 ---
 
 ## 6. Dónde quedamos / Próximo paso
 
-- **Estado actual:** Modelo ganador validado, calibrado, evaluado en Test y serializado en `models/best_model.joblib`.
-- **Próximo paso (Paso 8 — final):** Crear `src/predict_upcoming.py` para cargar `models/best_model.joblib`, generar las features causales de **`R_NEXT`** (`2026-12-12`, Blue Meadow, 2000 m, Turf, Rainy, Soft), emitir ranking 1–10 con `pred_speed_mps` y probabilidades de victoria calibradas en `reports/upcoming_prediction.csv`, y cerrar `BITACORA.md` + `README.md`.
+- **Estado actual:** **Proyecto v1 completado y publicado en GitHub** (`caballos-ganadores`, Pasos 0–8 cerrados).
+- **Limitaciones conocidas / ideas para una v2 futura:**
+  1. **Brecha temporal de 317 días** entre la última carrera histórica (`2026-01-29`) y `R_NEXT` (`2026-12-12`).
+  2. **Margen cerrado en la punta:** solo `0.19 s` separan al #1 (`H001`) del #2 (`H019`).
+  3. **Siguientes mejoras si quieres continuar:** probar `LightGBM`/`XGBoost` con objetivo *LambdaRank*, ensamble `RandomForest + Ridge + LogReg`, ajuste de hiperparámetros con *walk-forward cross-validation* y features de afinidad *jinete × caballo* o *caballo × pista específica*.
