@@ -86,6 +86,8 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
 | `reports/05_r_next_profile.png` | 3 | Generado | Mapa `top_speed_rating` vs `stamina_rating` (color = `avg_finish_last5`) de los 10 caballos de `R_NEXT`. |
 | `reports/eda_summary.md` | 3 | Generado | Reporte consolidado en Markdown con los 5 gráficos incrustados y todas las tablas exactas (visible en GitHub). |
 | `src/metrics.py` | 4 | Creado | Implementa split temporal estricto (`temporal_race_split` 70/15/15 con asserts *anti-leakage*), métricas de regresión (`MAE`, `RMSE`, `R²`), ranking por carrera (`Top-1`, `Top-3`, `MRR`, `Spearman`), `softmax_race_probs` y evaluación de baselines en Val y Test. |
+| `src/baseline.py` | 5 | Creado | Primer regresor extremo a extremo (`Ridge(alpha=10)`) sobre features básicas limpias (assert bloqueando `odds`, `color`, `career_win_rate_pct` e IDs). Compara `speed_mps` vs `delta_to_race_mean` únicamente en Val y exporta `reports/baseline_results.csv`. |
+| `reports/baseline_results.csv` | 5 | Generado | Tabla numérica con las métricas exactas del baseline en Val para comparar contra los modelos mejorados en Pasos 6–7. |
 
 *(Aquí iremos agregando los demás `src/*.py`, modelos en `models/` y `reports/upcoming_prediction.csv` a medida que los fabriquemos).*
 
@@ -97,8 +99,8 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
 - [x] **Paso 1 — Verificar entorno Python y `requirements.txt`** *(Python 3.13.9 en Anaconda verificado; commit `71a3308`)*
 - [x] **Paso 2 — `src/config.py` y `src/data_loader.py` (carga e integridad)** *(validado: 7,054 históricas + 10 `R_NEXT`; commit `15a77e0`)*
 - [x] **Paso 3 — `src/eda.py` (gráficos exploratorios en `reports/`)** *(5 PNGs + `reports/eda_summary.md`; commit `b97dfaf`)*
-- [x] **Paso 4 — `src/metrics.py` (split temporal estricto + métricas de ranking)** *(Train 490 / Val 105 / Test 105)*
-- [ ] **Paso 5 — Baseline regresor extremo a extremo (`Ridge` sobre `speed_mps`)**
+- [x] **Paso 4 — `src/metrics.py` (split temporal estricto + métricas de ranking)** *(Train 490 / Val 105 / Test 105; commit `f889144`)*
+- [x] **Paso 5 — Baseline regresor extremo a extremo (`Ridge` sobre `speed_mps`)** *(Val Top-1 `46.7%` / `47.6%`, `delta_to_race_mean`)*
 - [ ] **Paso 6 — `src/features.py` (features causales, interacciones, ablación y test *anti-leakage*)**
 - [ ] **Paso 7 — `src/train.py` (comparativa de regresores + *challenger* + calibración *softmax* + test final)**
 - [ ] **Paso 8 — `src/predict_upcoming.py` (predicción de `R_NEXT` y cierre)**
@@ -154,9 +156,16 @@ Exploración realizada antes de escribir código de modelado (solo lectura, con 
     - `Val` — Azar: Top-1 `10.1%` / Top-3 `30.3%` · `top_speed_rating`: Top-1 **`46.7%`** / Top-3 `82.9%` / MRR `0.658` / Spearman `0.680` · `odds` *(benchmark)*: Top-1 **`68.5%`** / Top-3 `96.7%` / MRR `0.820` / Spearman `0.853` (`n=92`).
     - `Test` — Azar: Top-1 `10.2%` / Top-3 `30.7%` · `top_speed_rating`: Top-1 **`40.0%`** / Top-3 `84.8%` / MRR `0.628` / Spearman `0.709` · `odds` *(benchmark)*: Top-1 **`76.8%`** / Top-3 `94.9%` / MRR `0.860` / Spearman `0.841` (`n=99`).
 
+### 2026-12-27 — Paso 5 (`src/baseline.py`)
+- **Hecho:**
+  - Creado y ejecutado `src/baseline.py` (`Ridge(alpha=10)` sin `odds`, `color`, `career_win_rate_pct` ni IDs), evaluado **solo en Val** (`n=105`, Test reservado):
+    - `speed_mps`: `MAE=0.0963` | `RMSE=0.1220` | `R²=0.574` | **Top-1 `46.7%`** | Top-3 `81.9%` | MRR `0.658` | Spearman `0.709`.
+    - `delta_to_race_mean`: `MAE=0.5281` | `RMSE=0.6790` | `R²=0.511` | **Top-1 `47.6%`** | Top-3 `82.9%` | MRR `0.660` | Spearman `0.710`.
+  - **Diagnóstico clave:** `stamina_rating` no entra ni en el top 10 de coeficientes porque el modelo lineal aún no tiene `stamina_rating × distance_m`, ni afinidad `caballo × condición/distancia`, ni historial causal del caballo/jinete. Hay **~21 puntos de brecha** hasta el favorito de mercado en Val (`68.5%`, Spearman `0.853`).
+
 ---
 
 ## 6. Dónde quedamos / Próximo paso
 
-- **Estado actual:** Split temporal estricto y sistema de métricas listos y verificados.
-- **Próximo paso (Paso 5):** Entrenar un **baseline regresor simple** (`Ridge` sobre features básicas sin `odds`, ni `color`, ni `career_win_rate_pct`), target `speed_mps`, para medir el primer piso real en Val (sin tocar Test para tomar decisiones aún).
+- **Estado actual:** Piso real del baseline establecido en `reports/baseline_results.csv` (`Top-1 = 46.7%–47.6%`, `Spearman = 0.709–0.710` en Val).
+- **Próximo paso (Paso 6):** Crear `src/features.py` con ingeniería de features **estrictamente causal** (interacción `stamina_rating × distance_m`, `top_speed_rating × distance_m`, promedios/EWMA causales de rendimiento por caballo y jinete, afinidades suavizadas `caballo × condición/distancia/superficie`, features relativas a sus rivales en la carrera), test automático de causalidad y tabla de ablación en Val (incluyendo prueba con vs. sin `career_win_rate_pct`).
